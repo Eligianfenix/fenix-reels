@@ -6,8 +6,10 @@ plugins {
 
 dependencies {
     implementation(project(":shared:core"))
-    implementation(compose.desktop.currentOs)
-    implementation(compose.material3)
+    implementation(project(":shared:database"))
+    implementation(project(":shared:router"))
+    implementation(libs.compose.desktop)
+    implementation(libs.compose.material3)
     implementation(libs.kotlinx.coroutines.core)
 }
 

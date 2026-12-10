@@ -2,6 +2,7 @@ CREATE TABLE category (
     id TEXT NOT NULL PRIMARY KEY,
     slug TEXT NOT NULL UNIQUE,
     name TEXT NOT NULL,
+    description TEXT NOT NULL DEFAULT '',
     kind TEXT NOT NULL,
     parent_id TEXT,
     channel_id TEXT,
@@ -23,9 +24,9 @@ SELECT * FROM category WHERE id = ?;
 
 insert:
 INSERT OR REPLACE INTO category(
-    id, slug, name, kind, parent_id, channel_id, color, icon, sort_order,
+    id, slug, name, description, kind, parent_id, channel_id, color, icon, sort_order,
     profile_json, active, version, created_at, updated_at
-) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
 
 deleteById:
 DELETE FROM category WHERE id = ?;

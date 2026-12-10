@@ -22,6 +22,14 @@
 ./gradlew :desktop:worker:compileKotlin
 ```
 
+Tests:
+
+```bash
+./gradlew :shared:core:jvmTest
+./gradlew :shared:router:jvmTest
+./gradlew :shared:database:jvmTest
+```
+
 Ejecutar:
 
 ```bash
@@ -34,15 +42,15 @@ Ejecutar:
 
 | Módulo | Estado |
 |---|---|
-| `shared:core` | Compila |
+| `shared:core` | Compila y tests JVM OK |
 | `shared:security` | Compila |
 | `shared:network` | Compila |
 | `shared:media` | Compila |
 | `shared:skills` | Compila |
-| `shared:router` | Compila |
-| `shared:database` | Compila con SQLDelight |
-| `desktop:app` | Compila |
-| `desktop:server` | Compila y responde `/health` y `/categories` |
+| `shared:router` | Compila y tests JVM OK |
+| `shared:database` | Compila, test JVM OK y repositorios |
+| `desktop:app` | Compila, se abrió y persiste categorías/enlaces |
+| `desktop:server` | Compila, responde y persiste en SQLite |
 | `desktop:worker` | Compila |
 | `android:app` | Pendiente (Hito 6) |
 | `build-logic` | Pendiente |
@@ -83,3 +91,20 @@ curl http://127.0.0.1:8080/categories
 ```
 
 Verificado el 2026-12-10: `/health` devuelve `status=ok` y `/categories` devuelve las categorías de la semilla.
+
+## Chat y categorías
+
+La app tiene un chat con selector de categoría colapsable y mención `@`. El botón “Nueva categoría” abre el alta; la categoría creada aparece de inmediato en el menú. El botón “Enlace” permite cargar una URL y elegir modo y categoría.
+
+## Persistencia verificada
+
+La app y el servidor comparten `data/fenix-reels.db`.
+
+Verificado el 2026-12-10:
+
+- El servidor crea la base y siembra las categorías si está vacía.
+- `POST /categories` persiste una categoría.
+- `PATCH` conserva los campos no enviados.
+- `DELETE` archiva (`active=false`).
+- Al reiniciar el servidor, la categoría creada sigue existiendo.
+- La app lee las categorías persistidas.

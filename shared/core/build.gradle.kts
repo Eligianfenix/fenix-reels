@@ -12,12 +12,16 @@ kotlin {
         namespace = "com.fenix.reels.shared.core"
         compileSdk = 37
         minSdk = 33
+        withHostTest {}
     }
 
     sourceSets {
         commonMain.dependencies {
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.kotlinx.serialization.json)
+        }
+        commonTest.dependencies {
+            implementation(kotlin("test"))
         }
     }
 }

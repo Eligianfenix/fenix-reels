@@ -165,3 +165,9 @@ Cada cambio registra:
 - Un cliente puede tener su propio árbol.
 - Export/import de categorías.
 - No se comparten datos entre clientes.
+
+## 13. Selector en el chat
+
+La app tiene un chat. En el pie del chat hay un botón de categoría que abre un menú colapsable con todas las categorías activas. También se puede escribir `@` para convocar el menú y filtrar por nombre o slug. Al elegir una categoría, se convierte en la categoría activa del mensaje.
+
+El menú incluye “Nueva categoría” para crear una sin salir del chat. La categoría nueva aparece inmediatamente en la lista.

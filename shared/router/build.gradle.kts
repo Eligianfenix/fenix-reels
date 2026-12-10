@@ -11,6 +11,7 @@ kotlin {
         namespace = "com.fenix.reels.shared.router"
         compileSdk = 37
         minSdk = 33
+        withHostTest {}
     }
 
     sourceSets {
@@ -19,6 +20,9 @@ kotlin {
             implementation(project(":shared:skills"))
             implementation(libs.kotlinx.serialization.json)
             implementation(libs.kotlinx.coroutines.core)
+        }
+        commonTest.dependencies {
+            implementation(kotlin("test"))
         }
     }
 }

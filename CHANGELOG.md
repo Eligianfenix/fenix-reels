@@ -6,6 +6,41 @@ y el versionado sigue [SemVer](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-10
+
+### Added
+- Repositorios SQLDelight: categorías, enlaces y cola de render.
+- Persistencia compartida entre app y servidor en `data/fenix-reels.db`.
+- La app lee y escribe categorías persistidas.
+- El servidor siembra la base si está vacía.
+
+### Verified
+- Crear una categoría, reiniciar el servidor y seguir viéndola.
+- `PATCH` parcial y `DELETE` lógico.
+- Tests de core, router y base de datos.
+
+## [0.2.1] - 2026-12-10
+
+### Added
+- Chat con selector de categoría colapsable.
+- Mención `@categoría` en el chat.
+- Alta de categoría desde el chat.
+- Diálogo de enlace con todas las categorías.
+- Tests de slug/semilla, router y base de datos.
+- Revisión técnica documentada en `docs/engineering/REVIEW_2026-12-10.md`.
+
+### Fixed
+- Categorías iniciales movidas a datos (`data/seed/categories.json`).
+- Slugs con acentos normalizados.
+- `POST /categories` con DTO de creación.
+- `PATCH /categories` con actualización parcial.
+- Validación de duplicados y slugs vacíos.
+- Borrado lógico de categorías.
+- Thread safety del servidor.
+- WAL, foreign keys y busy timeout en SQLite.
+- Warnings de Compose Desktop.
+- Timeouts de Ktor.
+
 ## [0.2.0] - 2026-12-10
 
 ### Added
