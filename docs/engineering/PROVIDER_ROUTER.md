@@ -217,10 +217,123 @@ Cada job tiene etapas con checkpoint:
 - Los relays no reciben más datos de los necesarios.
 - Los datos sensibles pueden excluirse de proveedores free.
 
-## 13. Pendientes
+## 13. Aportes del informe de orquestador (2026-12-10)
+
+El informe `2026-12-10_orquestador-multimodal.md` propone y confirma:
+
+### 13.1 Planificación en DAG
+
+La primera capa no devuelve una lista de pasos, sino un **grafo acíclico dirigido** (DAG) en JSON. Cada nodo declara:
+
+- `capability_id` (ej. `video_gen.clip_720p`).
+- modalidad (texto, visión, imagen, audio, video).
+- perfil de calidad (`draft`, `standard`, `broadcast`).
+- techo de costo (`max_cost_usd`).
+- si permite relays.
+
+Esto permite ejecutar ramas en paralelo y reanudar por nodo.
+
+### 13.2 Catálogo de capacidades
+
+No se enruta por nombre de modelo, sino por capacidad. El registro tiene:
+
+- `capabilities`.
+- `providers`.
+- `provider_deployments`.
+- `provider_api_keys`.
+- `key_deployment_blocks`.
+- `workflow_jobs`.
+- `workflow_checkpoints`.
+- `usage_ledger`.
+- `relay_audit_samples`.
+
+La implementación local puede usar SQLite; el servidor puede migrar a PostgreSQL/Redis.
+
+### 13.3 Selección en dos niveles
+
+1. Elegir `(provider, deployment)` por capacidad, calidad, salud y costo.
+2. Elegir una de las 3 claves por prioridad, cuota y cooldown.
+
+Filtro duro antes de puntuar:
+
+- `model_gone`.
+- `quarantined`.
+- bloqueo clave-despliegue.
+- contexto insuficiente.
+- costo mayor al techo del nodo o al presupuesto del job.
+
+Puntuación:
+
+```
+S = w_q*calidad + w_h*salud + w_u*cuota + w_c*costo + w_p*tier + jitter
+```
+
+### 13.4 Checkpoints idempotentes
+
+Cada nodo tiene:
+
+- `idempotency_key`.
+- `node_state`: pending, running, paused_waiting_quota, completed, failed_terminal.
+- `artifact_uris`.
+- `affinity_provider`.
+- `wake_up_after`.
+
+Si el worker cae, se reanuda sin repetir llamadas ya completadas.
+
+### 13.5 Registro de uso
+
+`usage_ledger` registra:
+
+- `trace_id`, `job_id`, `node_id`.
+- proveedor, deployment, clave.
+- `requested_alias` y `reported_model_id` (para detectar relays que mienten).
+- tokens de entrada/salida, cacheados.
+- TTFT, latencia total.
+- costo estimado y facturado.
+- HTTP status, finish reason, failure class.
+
+### 13.6 Relays y confianza
+
+- `trust_tier`: trusted, monitored, unverified, quarantined.
+- Todo relay empieza en `unverified`.
+- Se audita con muestras y se degrada si hay inconsistencias.
+- Para contenido confidencial, `allow_relays=false`.
+
+### 13.7 Claves: BYOK y límites
+
+El informe advierte que rotar claves gratuitas de distintas cuentas para evadir 429 puede violar términos de uso. Por eso:
+
+- El pool de 3 claves se limita a **claves aportadas por el usuario**.
+- No se automatiza la creación de cuentas.
+- No se crean cuentas gratuitas en masa.
+- Cada clave pertenece a una cuenta/proyecto autorizado.
+- El usuario es responsable de sus claves y del cumplimiento de los términos.
+
+### 13.8 Validación semántica
+
+La decodificación restringida garantiza JSON válido, no contenido correcto. Por eso:
+
+- Se valida el esquema.
+- Se valida la semántica del plan.
+- Se detectan rechazos.
+- Se revisa el plan antes de ejecutar.
+
+### 13.9 Backend
+
+- Local: SQLite WAL + archivos.
+- Servidor: PostgreSQL + Redis + (opcional) Temporal.
+- Redis se usa para reservas atómicas de cuota y cola de reactivación.
+- La migración se hace cuando el volumen lo justifique.
+
+## 14. Pendientes
 
 - Definir el catálogo inicial de proveedores.
 - Verificar cuotas reales de cada uno.
 - Implementar el editor de cuotas.
 - Implementar el dashboard.
 - Implementar el aprendizaje de headers.
+- Implementar el DAG.
+- Implementar `trust_tier`.
+- Implementar `usage_ledger`.
+- Implementar checkpoints idempotentes.
+

@@ -311,3 +311,198 @@ Claves iniciales:
 - `budget.monthly_usd`
 - `telegram.bot_ref`
 - `telegram.allowed_chats`
+
+## 9. Extensiones adoptadas de los informes Deep Research
+
+Los informes proponen un esquema más completo. Se adopta el modelo; la implementación local puede usar SQLite y migrar a PostgreSQL en el servidor.
+
+### 9.1 Capacidades
+
+`capabilities`
+
+- `capability_id`
+- `modality`
+- `unit_type`
+- `requires_json`
+- `requires_streaming`
+- `min_context_tokens`
+- `updated_at`
+
+### 9.2 Proveedores y despliegues
+
+`providers`
+
+- `provider_id`
+- `display_name`
+- `provider_kind`: direct, self_hosted, relay
+- `base_url`
+- `trust_tier`: trusted, monitored, unverified, quarantined
+- `zdr_supported`
+- `is_enabled`
+
+`provider_deployments`
+
+- `deployment_id`
+- `provider_id`
+- `capability_id`
+- `upstream_alias`
+- `status`: active, degraded, model_gone
+- `max_context_tokens`
+- `supports_json_mode`
+- `quality_score`
+- `cost_per_1k_in_usd`
+- `cost_per_1k_out_usd`
+- `cost_per_media_unit`
+- `last_verified_at`
+
+### 9.3 Claves
+
+`provider_api_keys`
+
+- `key_id`
+- `provider_id`
+- `slot_index` 1–3
+- `priority` 1–3
+- `rotation_mode`: priority_failover, weighted_rr
+- `quota_type`: renewable_free, limited_free, trial, paid, sponsor
+- `status`: active, cooldown, probing, exhausted_terminal, revoked
+- `secret_ref`
+- `rpm_limit`, `tpm_limit`
+- `quota_total_units`, `quota_used_units`
+- `monthly_budget_usd`, `monthly_spend_usd`
+- `reset_window_sec`, `next_reset_at`
+- `cooldown_until`
+- `probe_attempts`
+- `expires_at`
+
+`key_deployment_blocks`
+
+- `key_id`
+- `deployment_id`
+- `reason_class`
+- `blocked_at`
+
+### 9.4 Workflows y checkpoints
+
+`workflow_jobs`
+
+- `job_id`
+- `user_id`
+- `plan_json`
+- `status`: running, paused_quota, paused_error, completed, failed
+- `total_budget_usd`
+- `spent_usd`
+- `created_at`
+- `updated_at`
+
+`workflow_checkpoints`
+
+- `checkpoint_id`
+- `job_id`
+- `node_id`
+- `idempotency_key`
+- `capability_id`
+- `node_state`: pending, running, paused_waiting_quota, completed, failed_terminal
+- `attempt_count`
+- `artifact_uris`
+- `affinity_provider`
+- `wake_up_after`
+- `pause_reason`
+- `last_error_class`
+- `updated_at`
+
+### 9.5 Uso y auditoría
+
+`usage_ledger`
+
+- `usage_id`
+- `trace_id`
+- `job_id`
+- `node_id`
+- `provider_id`
+- `deployment_id`
+- `key_id`
+- `quota_type_used`
+- `requested_alias`
+- `reported_model_id`
+- `est_input_units`
+- `billed_input_units`
+- `billed_output_units`
+- `ttft_ms`
+- `total_latency_ms`
+- `cost_est_usd`
+- `cost_billed_usd`
+- `http_status`
+- `finish_reason`
+- `failure_class`
+- `created_at`
+
+`relay_audit_samples`
+
+- `sample_id`
+- `deployment_id`
+- `suite_version`
+- `sample_size`
+- `risk_diff_abs`
+- `q_value`
+- `verdict`: consistent, suspected, confirmed_inconsistent
+- `echo_injection_pass`
+- `evaluated_at`
+
+### 9.6 Artefactos y clusters
+
+`artifacts`
+
+- `artifact_id`
+- `job_id`
+- `artifact_type`: raw_html, clean_md, pdf, chart_png, final_report, eval_trace
+- `content_sha256`
+- `storage_uri`
+- `byte_size`
+- `mime_type`
+- `extractor_meta`
+- `created_at`
+
+`sources` (extendido)
+
+- `source_id`
+- `job_id`
+- `canonical_cluster_id`
+- `is_cluster_representative`
+- `raw_url`
+- `canonical_url`
+- `domain`
+- `authority_tier`
+- `minhash_sig`
+- `simhash_64`
+- `raw_artifact_id`
+- `clean_artifact_id`
+- `http_status`
+- `fetch_method`
+- `published_at`
+- `fetched_at`
+
+`claims` (extendido)
+
+- `claim_id`
+- `job_id`
+- `subquestion_id`
+- `atomic_text`
+- `subject_entity`
+- `claim_type`
+- `verification_status`
+- `confidence_score`
+- `independent_cluster_count`
+- `supporting_evidence`
+- `contradicting_evidence`
+- `contradiction_group_id`
+- `verifier_model`
+- `created_at`
+
+## 10. Portabilidad
+
+- SQLite WAL para desktop y pruebas.
+- PostgreSQL para servidor.
+- Redis para cuotas y cola de reactivación.
+- S3/MinIO para artefactos si el volumen lo justifica.
+- Las claves primarias y campos se mantienen compatibles.

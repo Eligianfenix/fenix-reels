@@ -310,6 +310,32 @@ Flujo:
 
 Los prompts están en `docs/deep-research/prompts/`.
 
+## 8.4 Hallazgos incorporados de los informes recibidos
+
+El 2026-12-10 se recibieron los informes de **router/orquestador** y **motor de deep research**. Ambos se guardaron en `docs/deep-research/reports/` y se resumieron en `reports/2026-12-10_ANALISIS.md`.
+
+Se incorporan:
+
+- Planificación en **DAG** con capacidades, no modelos hardcodeados.
+- Catálogo de capacidades, despliegues y `trust_tier` para relays.
+- Hasta 3 claves por proveedor, **solo aportadas por el usuario**.
+- Cinco tipos de cuota, incluido `limited_free`.
+- Checkpoints idempotentes y reactivación.
+- `usage_ledger` con tokens, latencia, costo y modelo reportado.
+- Artefactos inmutables con SHA-256.
+- Clusters canónicos y deduplicación.
+- Claims atómicas y verificación NLI.
+- Benchmark por etapas.
+
+Quedan para el servidor:
+
+- PostgreSQL + Redis + Lua.
+- Temporal/LangGraph.
+- S3/MinIO.
+- Suite completa de benchmark.
+
+La implementación local usa SQLite WAL + archivos y mantiene el esquema portable.
+
 ## 9. Video
 
 ### 9.1 Duración y formato
