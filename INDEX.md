@@ -8,6 +8,7 @@ Este archivo es el punto de entrada. Si sos un agente o una persona nueva en el 
 |---|---|
 | [`README.md`](README.md) | Qué es el proyecto y cómo está organizado |
 | [`AGENTS.md`](AGENTS.md) | Reglas obligatorias para agentes y colaboradores |
+| [`docs/plan/ANALISIS_UNIFICADO.md`](docs/plan/ANALISIS_UNIFICADO.md) | Análisis y verificación de los informes base |
 | [`docs/plan/MASTER_PLAN.md`](docs/plan/MASTER_PLAN.md) | Plan completo, decisiones y arquitectura |
 | [`docs/plan/MILESTONES.md`](docs/plan/MILESTONES.md) | Hitos, entregables y criterios de aceptación |
 | [`docs/plan/RISKS.md`](docs/plan/RISKS.md) | Riesgos y mitigaciones |
