@@ -22,6 +22,7 @@ Este archivo es el punto de entrada. Si sos un agente o una persona nueva en el 
 |---|---|
 | [`docs/engineering/ARCHITECTURE.md`](docs/engineering/ARCHITECTURE.md) | Arquitectura general |
 | [`docs/engineering/DATA_MODEL.md`](docs/engineering/DATA_MODEL.md) | Modelo de datos |
+| [`docs/engineering/CHANNELS.md`](docs/engineering/CHANNELS.md) | Cuentas, líneas editoriales y canales |
 | [`docs/engineering/PROVIDER_ROUTER.md`](docs/engineering/PROVIDER_ROUTER.md) | Router, cuotas, claves y orquestación |
 | [`docs/engineering/RESEARCH_ENGINE.md`](docs/engineering/RESEARCH_ENGINE.md) | Motor de investigación y ledger |
 | [`docs/engineering/VIDEO_PIPELINE.md`](docs/engineering/VIDEO_PIPELINE.md) | Pipeline de video |
