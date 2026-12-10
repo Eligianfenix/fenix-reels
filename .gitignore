@@ -1,0 +1,54 @@
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.jks
+*.keystore
+secrets/
+.credentials/
+api_keys.json
+
+# Build
+build/
+dist/
+out/
+.gradle/
+*.apk
+*.aab
+*.appimage
+*.deb
+
+# Datos locales
+data/*
+!data/README.md
+research/*
+!research/README.md
+projects/
+media/
+cache/
+tmp/
+
+# SO y editores
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
+logs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node
+node_modules/

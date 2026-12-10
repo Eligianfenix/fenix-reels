@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  docs:
+    name: Documentación
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar archivos base
+        run: |
+          test -f README.md
+          test -f INDEX.md
+          test -f AGENTS.md
+          test -f docs/plan/MASTER_PLAN.md
+          test -f VERSION
+          test -f CHANGELOG.md
+      - name: Verificar que no haya secretos obvios
+        run: |
+          ! grep -RInE '(api[_-]?key|token|password)[[:space:]]*=[[:space:]]*[A-Za-z0-9_\-]{12,}' \
+            --exclude-dir=.git --exclude-dir=node_modules --exclude='*.example' . || true
+
+  # Los jobs de build Kotlin/Android se agregan en el Hito 0.

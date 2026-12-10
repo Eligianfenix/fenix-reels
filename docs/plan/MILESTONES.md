@@ -1,0 +1,213 @@
+# Hitos y entregables
+
+> No hay MVP desechable. Cada hito es producción real, con interfaces definitivas y sin rehacer.
+
+## Hito 0 — Fundaciones (2–3 semanas)
+
+### Objetivo
+
+Tener la base definitiva del proyecto: repo, app KMP, núcleo, vault, cola, media server, bot y CI.
+
+### Entregables
+
+- Repo `fenix-reels` con estructura KMP.
+- `shared:core`, `shared:network`, `shared:database`, `shared:security`, `shared:media`, `shared:skills`, `shared:router`.
+- Modelos de datos iniciales: canales, proyectos, jobs, proveedores, claves, assets.
+- Vault Linux (libsecret) y Android (Keystore).
+- Cola SQLite WAL + worker local.
+- Media server mínimo con HLS.
+- Bot nuevo de Telegram y notificación de prueba.
+- CI mínimo.
+- Documentación: arquitectura, datos, proveedores, medios, seguridad.
+
+### Criterio de aceptación
+
+- La app Linux crea un job, genera un video de prueba con FFmpeg, lo publica en HLS y se reproduce en Android.
+- No hay secretos en el repo.
+- No hay modelos hardcodeados.
+- El job se reanuda desde checkpoint.
+
+## Hito 1 — Router y orquestador (3–4 semanas)
+
+### Objetivo
+
+Que el sistema entienda un pedido en lenguaje natural y elija proveedores, modelos y claves.
+
+### Entregables
+
+- Orquestador de intención con LLM nativa/free.
+- Plan JSON visible en la app.
+- Registro de proveedores: directo, relay, agregador, local.
+- Tipos de cuota: `renewable_free`, `limited_free`, `trial`, `paid`, `sponsor`.
+- Hasta 3 claves por proveedor.
+- Salud, cuota, cooldown, rotación.
+- Fallback y reactivación.
+- Dashboard de uso.
+
+### Criterio de aceptación
+
+- “Hacé un video de noticias sobre X” produce un plan y elige proveedores.
+- Si una clave falla, rota a otra.
+- Si un proveedor falla, cambia de proveedor.
+- Si todo falla, pausa y notifica.
+- No hay modelos hardcodeados.
+
+## Hito 2 — Investigación (3–4 semanas)
+
+### Objetivo
+
+Investigar con fuentes, ledger y claims.
+
+### Entregables
+
+- Planificador y subpreguntas.
+- Búsqueda y crawl.
+- Ledger persistente.
+- Deduplicación y corroboración.
+- Claims y contradicciones.
+- Informe MD/PDF/JSON/CSV.
+- Benchmark.
+- Integración de informes de Gemini Deep Research.
+
+### Criterio de aceptación
+
+- Una investigación produce un informe con ledger y claims.
+- Las afirmaciones tienen fuentes.
+- Se detectan vacíos y contradicciones.
+- El informe se exporta en al menos dos formatos.
+
+## Hito 3 — Noticias y humor (4–5 semanas)
+
+### Objetivo
+
+Producir dos verticales de punta a punta.
+
+### Entregables
+
+- Plantillas de noticias.
+- Plantillas de humor.
+- Guion, storyboard, assets.
+- Voz, subtítulos, timing.
+- Render 60–90 s.
+- QA.
+
+### Criterio de aceptación
+
+- Un tema de noticias produce un video de 60–90 s.
+- Una premisa de humor produce un video con timing y subtítulos.
+- QA pasa sin errores críticos.
+
+## Hito 4 — Video avanzado (4–6 semanas)
+
+### Objetivo
+
+Elevar la calidad y la duración.
+
+### Entregables
+
+- Remotion.
+- FFmpeg.
+- video-use.
+- video-shotcraft.
+- Transiciones, audio, color.
+- HLS y miniaturas.
+- Revisión y aprobación.
+
+### Criterio de aceptación
+
+- Video 60–180 s, 1080p.
+- Subtítulos sincronizados.
+- Loudness −14 LUFS.
+- Sin frames negros ni assets faltantes.
+- Revisión humana en la app.
+
+## Hito 5 — Política y reacción (4–6 semanas)
+
+### Objetivo
+
+Completar los cuatro frentes.
+
+### Entregables
+
+- Perfil político.
+- Clips y quotes.
+- Split-screen.
+- Transcripción.
+- Cámara/voz.
+- Sincronización.
+- Plantillas de reacción.
+
+### Criterio de aceptación
+
+- Un video político se produce con el tono del canal.
+- Un video de reacción se produce con split-screen y subtítulos.
+- La sincronización audio/video es correcta.
+
+## Hito 6 — Android (4–6 semanas)
+
+### Objetivo
+
+App Android completa.
+
+### Entregables
+
+- UI Compose.
+- Reproductor HLS.
+- Descargas WorkManager.
+- Notificaciones.
+- Keystore.
+- Conexión al servidor.
+- Pruebas en Moto G77.
+
+### Criterio de aceptación
+
+- La app se conecta al servidor.
+- Reproduce HLS.
+- Descarga en segundo plano.
+- Guarda claves con Keystore.
+- Funciona en 8 GB de RAM.
+
+## Hito 7 — Workers remotos y automatización (3–4 semanas)
+
+### Objetivo
+
+Operar con mínima intervención.
+
+### Entregables
+
+- Worker OCI/Modal/Kaggle.
+- Registro y heartbeat.
+- Cola remota.
+- Backups.
+- Healthchecks.
+- Alertas.
+- CI/CD.
+- Runbook.
+
+### Criterio de aceptación
+
+- El sistema corre 7 días sin intervención.
+- Si un worker falla, el job se reanuda.
+- Hay alertas y backups.
+
+## Hito 8 — Productización (3–4 semanas)
+
+### Objetivo
+
+Preparar el producto para terceros.
+
+### Entregables
+
+- Onboarding.
+- Roles.
+- Branding.
+- Multi-canal.
+- Multi-cliente.
+- Documentación.
+- Licencia/activación opcional.
+
+### Criterio de aceptación
+
+- Un usuario nuevo configura sus claves y produce un video.
+- Un cliente puede tener su canal.
+- La configuración se exporta/importa.
