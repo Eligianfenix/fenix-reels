@@ -7,6 +7,8 @@
 ## Qué hace
 
 - Investiga un tema con fuentes y ledger persistente.
+- Recibe un enlace (nota, reel, video, post) y genera material para replicarlo, difundirlo, contradecirlo, analizarlo o reaccionar.
+- Permite crear categorías desde la app, sin recompilar.
 - Convierte el tema en guion, storyboard y lista de planos.
 - Genera voz, subtítulos y assets.
 - Ensambla videos verticales de 60–180 segundos con skills de video.

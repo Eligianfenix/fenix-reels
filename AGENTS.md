@@ -28,6 +28,7 @@ Este archivo es obligatorio para cualquier agente, colaborador o automatización
 14. **Sin secretos en el repo.** Nunca commitear claves, tokens, `.env` reales ni archivos de credenciales.
 15. **Sin llamadas externas no autorizadas.** No consumir APIs, créditos o cuotas sin pedido explícito.
 16. **Trazabilidad:** todo job debe registrar estados, proveedor, modelo, clave usada (sin valor), tokens, latencia, costo, artefactos y errores.
+17. **Categorías dinámicas:** las categorías se crean y editan desde la app como datos, no como código. No hardcodear categorías, plantillas ni perfiles de producción. Agregar una categoría nueva no debe requerir recompilar la app.
 
 ## 3. Arquitectura que se debe respetar
 

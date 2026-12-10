@@ -82,9 +82,26 @@ Cada pieza genera:
 - Metadatos.
 - Destino sugerido.
 
-## 9. Pendientes
+## 9. Categorías dinámicas
+
+Las líneas editoriales y los temas no se hardcodean. La app tiene una pantalla de **Categorías** para crear, editar, duplicar, ordenar y archivar categorías sin publicar una nueva versión.
+
+Una categoría puede ser:
+
+- Línea editorial: Noticias, Política, Humor, Reacciones.
+- Tema: Economía, Deportes, Cultura, Minería.
+- Formato: Alerta, Explicador, Análisis, Carrusel.
+- Etiqueta: Viral, Efemérides, Respuesta.
+
+Cada categoría tiene un `profile_json` con formato, duración, voz, plantilla, prompt, CTA y hashtags. El orquestador y el render lo usan.
+
+Ver [`CATEGORIES.md`](CATEGORIES.md).
+
+## 10. Pendientes
 
 - Definir branding de cada marca.
 - Definir plantillas.
 - Definir calendario.
 - Definir métricas.
+- Cargar las categorías iniciales como datos.
+- Implementar la pantalla de Categorías.

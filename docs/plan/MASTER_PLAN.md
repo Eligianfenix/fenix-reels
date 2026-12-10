@@ -121,6 +121,45 @@ Definiciones:
 - Plantillas: arriba/abajo, lado a lado, picture-in-picture, video grande + comentarista, freeze frame + comentario, quote highlight.
 - Es el frente más complejo; se construye después de noticias y humor.
 
+### 4.5 Ingesta de enlaces y contenido de terceros
+
+El usuario puede enviar un enlace —nota web, reel de Instagram, video de YouTube, post de X, TikTok, Facebook o archivo— y el sistema puede:
+
+- Investigarlo.
+- Replicarlo o difundirlo con crédito.
+- Contradecirlo con evidencia.
+- Analizarlo.
+- Usarlo para una reacción split-screen.
+
+Modos:
+
+- `replicar`
+- `contradecir`
+- `analizar`
+- `reaccionar`
+- `guardar`
+
+El sistema guarda snapshot, hash, fecha, autor, medio, transcripción y capturas. La fuente queda auditables aunque la página original desaparezca.
+
+Ver [`../engineering/LINK_INGESTION.md`](../engineering/LINK_INGESTION.md).
+
+### 4.6 Categorías dinámicas
+
+Las categorías se crean y editan **desde la app**, como datos, sin recompilar ni publicar una nueva versión.
+
+Una categoría puede ser:
+
+- Línea editorial: Noticias, Política, Humor, Reacciones.
+- Tema: Economía, Deportes, Cultura, Minería.
+- Formato: Alerta, Explicador, Análisis, Carrusel.
+- Etiqueta: Viral, Efemérides, Respuesta.
+
+Cada categoría tiene un perfil con formato, duración, voz, plantilla, prompt, CTA y hashtags. El orquestador y el render lo usan.
+
+La UI es genérica: lista, crea, edita, duplica, ordena y archiva. Las categorías iniciales se cargan como datos, no como código.
+
+Ver [`../engineering/CATEGORIES.md`](../engineering/CATEGORIES.md).
+
 ## 5. Arquitectura
 
 ### 5.1 Vista general

@@ -173,6 +173,37 @@
 | sha256 | TEXT | |
 | metadata_json | TEXT | |
 
+## 4.1 Categorías dinámicas
+
+### `categories`
+
+| Campo | Tipo | Descripción |
+|---|---|---|
+| id | TEXT/UUID | PK |
+| slug | TEXT | Único |
+| name | TEXT | |
+| description | TEXT | |
+| kind | TEXT | editorial, format, topic, tag |
+| parent_id | TEXT | Opcional |
+| channel_id | TEXT | Opcional |
+| color | TEXT | |
+| icon | TEXT | |
+| sort_order | INTEGER | |
+| profile_json | TEXT | Perfil de producción |
+| active | BOOLEAN | |
+| version | INTEGER | Concurrencia optimista |
+| created_at | TIMESTAMP | |
+| updated_at | TIMESTAMP | |
+
+### Relaciones
+
+- `projects.category_id`
+- `link_intakes.category_id`
+- `assets.category_ids` (JSON)
+- `channels.category_ids` (JSON, opcional)
+
+Las categorías se crean y editan desde la app. No se hardcodean en el código.
+
 ## 5. Proveedores y cuotas
 
 ### `providers`

@@ -12,7 +12,8 @@ Tener la base definitiva del proyecto: repo, app KMP, núcleo, vault, cola, medi
 
 - Repo `fenix-reels` con estructura KMP.
 - `shared:core`, `shared:network`, `shared:database`, `shared:security`, `shared:media`, `shared:skills`, `shared:router`.
-- Modelos de datos iniciales: canales, proyectos, jobs, proveedores, claves, assets.
+- Modelos de datos iniciales: canales, categorías, proyectos, jobs, proveedores, claves, assets.
+- Esquema `categories` + seed de datos + repositorio.
 - Vault Linux (libsecret) y Android (Keystore).
 - Cola SQLite WAL + worker local.
 - Media server mínimo con HLS.
@@ -43,6 +44,9 @@ Que el sistema entienda un pedido en lenguaje natural y elija proveedores, model
 - Salud, cuota, cooldown, rotación.
 - Fallback y reactivación.
 - Dashboard de uso.
+- CRUD de categorías desde la app.
+- Sincronización offline de categorías.
+- Perfil de categoría: formato, duración, voz, plantilla, prompt, CTA y hashtags.
 
 ### Criterio de aceptación
 

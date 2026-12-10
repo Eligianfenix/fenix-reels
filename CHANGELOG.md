@@ -6,6 +6,20 @@ y el versionado sigue [SemVer](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-10
+
+### Added
+- Ingesta de enlaces y contenido de terceros.
+- Modos `replicar`, `contradecir`, `analizar`, `reaccionar` y `guardar`.
+- Snapshot, hash, transcripción y análisis de fuente.
+- Categorías dinámicas creables desde la app.
+- Perfil de categoría con formato, duración, voz, plantilla, prompt, CTA y hashtags.
+- CRUD de categorías, duplicado, orden y archivo.
+- Sincronización offline de categorías.
+
+### Changed
+- `MASTER_PLAN.md`, `MILESTONES.md`, `DATA_MODEL.md`, `CHANNELS.md`, `LINK_INGESTION.md` y `AGENTS.md` actualizados.
+
 ## [0.1.2] - 2026-12-10
 
 ### Added
