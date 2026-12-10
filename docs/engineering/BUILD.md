@@ -92,9 +92,18 @@ curl http://127.0.0.1:8080/categories
 
 Verificado el 2026-12-10: `/health` devuelve `status=ok` y `/categories` devuelve las categorías de la semilla.
 
-## Chat y categorías
+## Chat-first
 
-La app tiene un chat con selector de categoría colapsable y mención `@`. El botón “Nueva categoría” abre el alta; la categoría creada aparece de inmediato en el menú. El botón “Enlace” permite cargar una URL y elegir modo y categoría.
+La app se usa desde el chat:
+
+- `@` abre sugerencias **inline** encima del campo; no captura el foco y se puede seguir escribiendo.
+- Los comandos `@crear_categoria`, `@investigar`, `@analizar_enlace`, `@generar_video`, `@replicar`, `@contradecir`, `@analizar` y `@reaccionar` se resuelven en el orquestador.
+- El menú `+` concentra categorías, crear categoría, adjuntos, enlace, investigación, video, ajustes y panel de uso.
+- Los enlaces se pegan directo en el chat; se detecta la URL y se crea el `LinkIntake`.
+- Adjuntos admitidos: imágenes, videos, audios, `.md`, `.txt`, `.docx`, `.pdf`, `.html`.
+- La barra hamburguesa abre Historial, Tareas, Ajustes y Panel de uso.
+
+No hay botones separados de “Nueva categoría” ni “Enlace” arriba de la pantalla.
 
 ## Persistencia verificada
 

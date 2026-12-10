@@ -28,6 +28,8 @@ Este archivo es el punto de entrada. Si sos un agente o una persona nueva en el 
 | [`docs/engineering/CHANNELS.md`](docs/engineering/CHANNELS.md) | Cuentas, líneas editoriales y canales |
 | [`docs/engineering/CATEGORIES.md`](docs/engineering/CATEGORIES.md) | Categorías dinámicas desde la app |
 | [`docs/engineering/LINK_INGESTION.md`](docs/engineering/LINK_INGESTION.md) | Ingesta de enlaces y contenido de terceros |
+| [`docs/engineering/CHAT_UX.md`](docs/engineering/CHAT_UX.md) | Chat-first, `@`, menú `+`, adjuntos y sidebar |
+| [`docs/engineering/USAGE_MONITOR.md`](docs/engineering/USAGE_MONITOR.md) | Panel de uso e infraestructura |
 | [`docs/engineering/PROVIDER_ROUTER.md`](docs/engineering/PROVIDER_ROUTER.md) | Router, cuotas, claves y orquestación |
 | [`docs/engineering/RESEARCH_ENGINE.md`](docs/engineering/RESEARCH_ENGINE.md) | Motor de investigación y ledger |
 | [`docs/engineering/VIDEO_PIPELINE.md`](docs/engineering/VIDEO_PIPELINE.md) | Pipeline de video |

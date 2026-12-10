@@ -46,10 +46,17 @@ Que el sistema entienda un pedido en lenguaje natural y elija proveedores, model
 - Dashboard de uso.
 - CRUD de categorías desde la app.
 - Sincronización offline de categorías.
-- Perfil de categoría: formato, duración, voz, plantilla, prompt, CTA y hashtags.
+- Perfil de categoría: formato, duración por defecto, voz, plantilla, prompt, CTA y hashtags.
+- Chat-first UX: `@` no modal, comandos `@`, menú `+`.
+- Adjuntos de imágenes, videos, audios, `.md`, `.docx`, `.pdf` y `.html`.
+- Barra lateral: Historial, Tareas, Ajustes y Panel de uso (esqueleto).
+- Duración configurable en el pedido.
+- Alias de categoría sin exponer “slug”.
 
 ### Criterio de aceptación
 
+- “@economia usá el enlace X y generá un video de 45 s para Instagram con intención de contradecir” produce un plan con duración, plataforma, enlace, modo y pasos.
+- Escribir `@` no bloquea el campo de texto.
 - “Hacé un video de noticias sobre X” produce un plan y elige proveedores.
 - Si una clave falla, rota a otra.
 - Si un proveedor falla, cambia de proveedor.
@@ -187,10 +194,13 @@ Operar con mínima intervención.
 - Alertas.
 - CI/CD.
 - Runbook.
+- Colectores de uso: Oracle, Modal, Kaggle, APIs y workers.
+- Alertas de cuota y riesgo de reclamo.
 
 ### Criterio de aceptación
 
 - El sistema corre 7 días sin intervención.
+- El Panel de uso muestra cuotas y alertas de Oracle/Modal/Kaggle/APIs.
 - Si un worker falla, el job se reanuda.
 - Hay alertas y backups.
 

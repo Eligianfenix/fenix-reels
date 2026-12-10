@@ -29,6 +29,11 @@ Este archivo es obligatorio para cualquier agente, colaborador o automatización
 15. **Sin llamadas externas no autorizadas.** No consumir APIs, créditos o cuotas sin pedido explícito.
 16. **Trazabilidad:** todo job debe registrar estados, proveedor, modelo, clave usada (sin valor), tokens, latencia, costo, artefactos y errores.
 17. **Categorías dinámicas:** las categorías se crean y editan desde la app como datos, no como código. No hardcodear categorías, plantillas ni perfiles de producción. Agregar una categoría nueva no debe requerir recompilar la app.
+18. **Chat-first:** todas las funciones se llaman desde el chat o desde el menú `+`. No agregar botones separados de “Nueva categoría” o “Enlace” arriba de la pantalla.
+19. **`@` no bloquea:** las sugerencias de `@` son no modales; el foco permanece en el campo de texto y se puede seguir escribiendo.
+20. **Adjuntos:** el chat acepta imágenes, videos, audios, `.md`, `.docx`, `.pdf` y `.html`.
+21. **Panel de uso:** Oracle, Modal, Kaggle, APIs y workers deben poder monitorearse desde la app, con alertas y acciones sugeridas.
+22. **Alias, no slug:** el usuario ve `@noticias`; el slug/alias se genera solo. La duración es opcional y se puede fijar en el chat.
 
 ## 3. Arquitectura que se debe respetar
 

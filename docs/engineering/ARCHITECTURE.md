@@ -125,3 +125,22 @@
 - La sincronización de cámara/voz en reacción es compleja.
 
 Mitigaciones en [`../plan/RISKS.md`](../plan/RISKS.md).
+
+## 8. Shell de la app
+
+La app es chat-first:
+
+- Chat central.
+- Botón `+` en el pie con todas las funciones.
+- `@` con sugerencias no modales.
+- Adjuntos en el chat.
+- Barra lateral con Historial, Tareas, Ajustes y Panel de uso.
+- Sin botones separados de “Nueva categoría” o “Enlace”.
+
+El orquestador recibe el texto, los `@`, los adjuntos y la categoría activa, y devuelve un plan.
+
+## 9. Panel de uso
+
+Componente transversal que monitorea Oracle, Modal, Kaggle, APIs y workers. Se alimenta de `usage_ledger`, colectores y healthchecks. Muestra cuotas, alertas y acciones sugeridas.
+
+Ver [`USAGE_MONITOR.md`](USAGE_MONITOR.md) y [`CHAT_UX.md`](CHAT_UX.md).

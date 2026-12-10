@@ -6,6 +6,29 @@ y el versionado sigue [SemVer](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-10
+
+### Added
+- Chat-first: `@` con sugerencias inline que no bloquean la escritura.
+- Comandos `@crear_categoria`, `@investigar`, `@analizar_enlace`, `@generar_video`, `@replicar`, `@contradecir`, `@analizar`, `@reaccionar`.
+- Menú `+` con categorías, comandos, adjuntos, ajustes y panel de uso.
+- Adjuntos de imágenes, videos, audios, `.md`, `.docx`, `.pdf` y `.html`.
+- Enlaces compartidos directamente en el chat, con modo y categoría.
+- Intención y plan con duración, plataforma, enlace, modo y comandos.
+- Barra lateral: Historial, Tareas (en proceso/terminadas/fallidas), Ajustes y Panel de uso.
+- Panel de uso: esqueleto de Oracle, Modal, Kaggle, APIs y workers.
+- Documentación `CHAT_UX.md` y `USAGE_MONITOR.md`.
+- Roadmap actualizado con chat-first, adjuntos y monitoreo de infraestructura.
+
+### Changed
+- La duración de categoría es opcional y se puede fijar en el pedido (`45 segundos`, `2 minutos`).
+- El alias `@categoria` se genera solo; el usuario no completa “slug”.
+- El botón “Nueva categoría” y el botón “Enlace” salieron de la barra superior.
+
+### Fixed
+- Escribir `@` ya no bloquea el campo de texto.
+- La categoría mencionada con `@` tiene prioridad sobre la activa.
+
 ## [0.2.2] - 2026-12-10
 
 ### Added

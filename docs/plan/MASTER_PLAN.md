@@ -139,7 +139,9 @@ Modos:
 - `reaccionar`
 - `guardar`
 
-El sistema guarda snapshot, hash, fecha, autor, medio, transcripción y capturas. La fuente queda auditables aunque la página original desaparezca.
+El enlace se comparte **directamente en el chat**; no hay un botón separado arriba. El usuario escribe qué hacer con el enlace o usa `@analizar_enlace`.
+
+El sistema guarda snapshot, hash, fecha, autor, medio, transcripción y capturas. La fuente queda auditable aunque la página original desaparezca.
 
 Ver [`../engineering/LINK_INGESTION.md`](../engineering/LINK_INGESTION.md).
 
@@ -154,11 +156,41 @@ Una categoría puede ser:
 - Formato: Alerta, Explicador, Análisis, Carrusel.
 - Etiqueta: Viral, Efemérides, Respuesta.
 
-Cada categoría tiene un perfil con formato, duración, voz, plantilla, prompt, CTA y hashtags. El orquestador y el render lo usan.
+Cada categoría tiene un perfil con formato, duración por defecto, voz, plantilla, prompt, CTA y hashtags. El orquestador y el render lo usan.
+
+La duración es **opcional y configurable en el chat** (“45 segundos”, “2 minutos”). El alias `@noticias` se genera solo; el usuario no ve “slug”.
 
 La UI es genérica: lista, crea, edita, duplica, ordena y archiva. Las categorías iniciales se cargan como datos, no como código.
 
+`@crear_categoria` permite crearla desde el chat; la IA puede preguntar y/o investigar antes de crearla.
+
 Ver [`../engineering/CATEGORIES.md`](../engineering/CATEGORIES.md).
+
+### 4.7 Chat-first UX
+
+La app se usa desde un chat:
+
+- `@` abre sugerencias **no modales** y no bloquea la escritura.
+- `@categoria`, `@crear_categoria`, `@investigar`, `@analizar_enlace`, `@generar_video`, `@replicar`, `@contradecir`, `@analizar`, `@reaccionar`.
+- El menú `+` concentra todas las funciones: categorías, crear categoría, adjuntar archivo, analizar enlace, investigar, generar video, ajustes y panel de uso.
+- Se pueden adjuntar imágenes, videos, audios, `.md`, `.docx`, `.pdf` y `.html`.
+- El botón hamburguesa abre la barra lateral: Historial, Tareas, Ajustes y Panel de uso.
+
+Ver [`../engineering/CHAT_UX.md`](../engineering/CHAT_UX.md).
+
+### 4.8 Panel de uso
+
+La app debe monitorear la infraestructura distribuida:
+
+- Oracle: uso mínimo, CPU/red/RAM, riesgo de reclamo, Always Free.
+- Modal: crédito, gasto, GPU, Spend Limit.
+- Kaggle: horas/semana, sesión, cola.
+- APIs de IA: RPM/RPD/TPM, errores, cuotas, sponsors.
+- Workers locales: CPU, RAM, disco, temperatura, heartbeat.
+
+El panel muestra estado, alertas y acciones sugeridas. Si una API falla o se agota, sugiere otra cuenta, proveedor o sponsor.
+
+Ver [`../engineering/USAGE_MONITOR.md`](../engineering/USAGE_MONITOR.md).
 
 ## 5. Arquitectura
 

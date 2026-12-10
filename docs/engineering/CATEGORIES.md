@@ -99,10 +99,12 @@ Pantalla **Categorías**:
 - Archivar.
 - Reordenar.
 - Elegir color e ícono.
-- Configurar perfil: formato, duración, voz, plantilla, prompt, CTA, hashtags.
+- Configurar perfil: formato, duración por defecto opcional, voz, plantilla, prompt, CTA, hashtags.
 - Vista previa.
 
 La UI no conoce categorías específicas. Solo muestra los registros.
+
+El usuario no completa “slug”: el alias `@noticias` se genera desde el nombre. La duración es una **duración por defecto opcional**; el pedido en el chat puede fijar otra (“45 segundos”, “2 minutos”).
 
 ## 6. Offline-first
 
@@ -168,6 +170,8 @@ Cada cambio registra:
 
 ## 13. Selector en el chat
 
-La app tiene un chat. En el pie del chat hay un botón de categoría que abre un menú colapsable con todas las categorías activas. También se puede escribir `@` para convocar el menú y filtrar por nombre o slug. Al elegir una categoría, se convierte en la categoría activa del mensaje.
+La app tiene un chat. En el pie hay un botón `+` que concentra las funciones y las categorías activas. Al escribir `@` aparece una lista **no modal** de sugerencias; el foco sigue en el campo y se puede seguir escribiendo.
 
-El menú incluye “Nueva categoría” para crear una sin salir del chat. La categoría nueva aparece inmediatamente en la lista.
+`@crear_categoria` crea una categoría desde el chat. La IA puede preguntar tipo, tono, duración por defecto y plantilla, o investigar antes de crearla. La categoría nueva aparece inmediatamente.
+
+No hay botón separado de “Nueva categoría” arriba de la pantalla.

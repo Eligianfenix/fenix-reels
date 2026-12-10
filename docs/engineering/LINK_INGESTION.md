@@ -2,7 +2,7 @@
 
 ## 1. Objetivo
 
-Permitir que el usuario envíe un enlace —nota web, reel de Instagram, video de YouTube, post de X, TikTok, Facebook o archivo— y el sistema pueda:
+Permitir que el usuario comparta un enlace **directamente en el chat** —nota web, reel de Instagram, video de YouTube, post de X, TikTok, Facebook o archivo— y el sistema pueda:
 
 - Investigarlo.
 - Replicarlo o difundirlo.
@@ -23,7 +23,7 @@ Es una función central para redes virales: muchas piezas nacen de una publicaci
 | `reaccionar` | Comenta el contenido en split-screen | Video de reacción |
 | `guardar` | Solo archiva el enlace y su snapshot | Ficha de fuente |
 
-El modo se elige en la app o por el bot. Si no se especifica, el orquestador propone uno.
+El modo se elige en el chat, con lenguaje natural o con `@replicar`, `@contradecir`, `@analizar` o `@reaccionar`. Si no se especifica, el orquestador propone uno. No hay un botón separado de “Enlace” arriba de la pantalla.
 
 ## 3. Pipeline
 
@@ -149,21 +149,17 @@ El modo se elige en la app o por el bot. Si no se especifica, el orquestador pro
 
 ## 6. UI
 
-- Botón “Enviar enlace”.
-- Campo URL.
-- Selector de modo.
-- Vista de snapshot.
-- Análisis de claims.
-- Brief de respuesta.
-- Generar guion.
-- Generar video.
-- Revisar y publicar.
+- El usuario pega el enlace en el chat.
+- Escribe qué hacer: “contradecí esto”, “generá un video de 45 s”, “usá @investigar”.
+- Puede adjuntar imágenes, videos, audios, `.md`, `.docx`, `.pdf` o `.html`.
+- El chat muestra snapshot, análisis, claims, brief, guion y video.
+- No hay botón separado de “Enlace”.
 
 ## 7. Telegram
 
-- El usuario manda un enlace.
-- El bot responde con modos disponibles.
-- El usuario elige.
+- El usuario manda un enlace o un archivo.
+- El bot pregunta qué hacer si no está claro.
+- El usuario elige modo con texto o `@`.
 - El bot confirma que el trabajo quedó encolado.
 - Al terminar, envía el enlace de descarga o el archivo.
 
