@@ -61,10 +61,25 @@ Cliente de control, revisión y reproducción para el Moto G77. También puede e
 - Segundo plano.
 - Keystore.
 
-## 8. Pendientes
+## 8. Aportes del informe KMP (2026-12-10)
+
+- `android:app` usa `com.android.application`; los módulos compartidos usan `com.android.kotlin.multiplatform.library`.
+- `jvmToolchain(21)`.
+- `Media3 1.11.1` o superior; `media3-ui-compose`.
+- `DataStore + Tink + Android Keystore` para claves; **no** `androidx.security:security-crypto` (deprecado).
+- `WorkManager` + `CoroutineWorker` para descargas y tareas.
+- `Navigation 3` + `adaptive-navigation3`.
+- La cola local es la misma `render_queue` de SQLDelight.
+- `minSdk`/`targetSdk` se fijan en el catálogo de versiones.
+- Evitar `PlayerView` salvo fallback; `PlayerSurface`/`ContentFrame` con `@OptIn`.
+- Pruebas en Moto G77 de 8 GB; no depender del RAM boost.
+
+## 9. Pendientes
 
 - Definir diseño.
 - Implementar reproductor.
 - Implementar descargas.
 - Implementar Keystore.
 - Implementar conexión.
+- Fijar versiones en el catálogo.
+- Probar Media3 en el dispositivo real.

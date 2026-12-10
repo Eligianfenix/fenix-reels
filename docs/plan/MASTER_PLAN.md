@@ -312,7 +312,16 @@ Los prompts están en `docs/deep-research/prompts/`.
 
 ## 8.4 Hallazgos incorporados de los informes recibidos
 
-El 2026-12-10 se recibieron los informes de **router/orquestador** y **motor de deep research**. Ambos se guardaron en `docs/deep-research/reports/` y se resumieron en `reports/2026-12-10_ANALISIS.md`.
+El 2026-12-10 se recibieron **seis informes** de Gemini Deep Research:
+
+1. Router y orquestador multimodal.
+2. Motor de deep research.
+3. Skills de video vertical.
+4. Manual de noticias y humor.
+5. Pipeline de reacción split-screen.
+6. Arquitectura KMP Linux/Android.
+
+Se guardaron en `docs/deep-research/reports/` y se resumieron en `reports/2026-12-10_ANALISIS.md`.
 
 Se incorporan:
 
@@ -326,6 +335,15 @@ Se incorporan:
 - Clusters canónicos y deduplicación.
 - Claims atómicas y verificación NLI.
 - Benchmark por etapas.
+- Árbol KMP de **11 módulos + build-logic**.
+- Tres procesos Linux: app, server, worker; Unix sockets.
+- SQLDelight WAL con `busy_timeout`.
+- Media3 en Android; libmpv/Skia en Linux.
+- `render_queue` y WorkManager.
+- Combinación de skills: `ffmpeg-skill + video-use + HyperFrames/herk-edit-kit`.
+- Pipeline de reacción de 10 etapas con WhisperX y OpenTimelineIO.
+- Duraciones y plantillas de noticias/humor.
+- QA de video con black/freeze/silence y EBU R128.
 
 Quedan para el servidor:
 

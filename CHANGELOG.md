@@ -6,6 +6,24 @@ y el versionado sigue [SemVer](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-10
+
+### Added
+- Informe de skills de video vertical.
+- Informe de noticias y humor.
+- Informe de reacción split-screen.
+- Informe de arquitectura KMP Linux/Android.
+- Análisis de los seis informes en `2026-12-10_ANALISIS.md`.
+- Árbol KMP de 11 módulos + build-logic.
+- `render_queue`, sequences, tracks y clips en el modelo de datos.
+- Recomendación de skills: ffmpeg-skill + video-use + HyperFrames/herk-edit-kit.
+- Pipeline de reacción con WhisperX y OpenTimelineIO.
+- Duraciones y plantillas de noticias/humor.
+- CI `ci-verify.yml` y `release-linux-android.yml`.
+
+### Changed
+- `SKILLS.md`, `VIDEO_PIPELINE.md`, `ANDROID.md`, `DESKTOP.md`, `DATA_MODEL.md`, `TESTING.md` y `MASTER_PLAN.md` actualizados.
+
 ## [0.1.1] - 2026-12-10
 
 ### Added

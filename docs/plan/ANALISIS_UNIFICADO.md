@@ -103,3 +103,17 @@ En conjunto, proponen:
 - Voz principal.
 - Reacción con cámara o voz.
 - Publicación manual primero.
+
+## 8. Actualización 2026-12-10
+
+Se recibieron y analizaron **seis informes** de Gemini Deep Research:
+
+- Router y orquestador multimodal.
+- Motor de deep research.
+- Skills de video vertical.
+- Manual de noticias y humor.
+- Pipeline de reacción split-screen.
+- Arquitectura KMP Linux/Android.
+
+El análisis completo está en `docs/deep-research/reports/2026-12-10_ANALISIS.md`.
+Los hallazgos se incorporaron al plan maestro, al router, al motor de investigación, al modelo de datos y a las guías de desktop/Android.

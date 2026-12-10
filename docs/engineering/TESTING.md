@@ -83,9 +83,42 @@ Un cambio no pasa si:
 - Resultados.
 - Reportes.
 
-## 7. Pendientes
+## 7. CI/CD (KMP)
+
+El informe `2026-12-10_kmp-arquitectura.md` recomienda dos workflows:
+
+### `ci-verify.yml`
+
+- `ubuntu-latest`.
+- JDK 21.
+- Caché Gradle.
+- `jvmTest`.
+- Tests Android.
+- Verificación de esquemas y migraciones SQLDelight.
+- Compilación de `desktop:server` y `desktop:worker`.
+- Ensamblado de `android:app`.
+- Validación de R8/ProGuard.
+
+### `release-linux-android.yml`
+
+- AAB firmado.
+- Ejecutables `desktop:server` y `desktop:worker`.
+- AppImage/.deb con `jpackage` + JBR 25.
+- Limpieza de librerías nativas y `rpath`.
+- Notas de release.
+
+### Gates
+
+- Sin secretos.
+- Sin modelos hardcodeados.
+- Sin filtros de contenido.
+- Changelog actualizado.
+- Tests verdes.
+
+## 8. Pendientes
 
 - Definir umbrales.
 - Implementar CI.
 - Implementar tests.
 - Implementar QA automático.
+- Crear `ci-verify.yml` y `release-linux-android.yml`.

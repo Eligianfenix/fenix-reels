@@ -499,7 +499,74 @@ Los informes proponen un esquema más completo. Se adopta el modelo; la implemen
 - `verifier_model`
 - `created_at`
 
-## 10. Portabilidad
+## 10. Cola de render y timeline (KMP)
+
+El informe `2026-12-10_kmp-arquitectura.md` recomienda una cola local en SQLDelight y un modelo de timeline por secuencias, pistas y clips. Se adopta una versión compatible con el modelo actual.
+
+### `render_queue`
+
+| Campo | Tipo | Descripción |
+|---|---|---|
+| id | TEXT/UUID | PK |
+| project_id | TEXT | FK |
+| job_id | TEXT | FK |
+| skill_id | TEXT | Skill que ejecuta |
+| payload_json | TEXT | Entrada serializada |
+| status | TEXT | queued, running, done, failed, paused |
+| priority | INTEGER | |
+| attempts | INTEGER | |
+| lease_until | TIMESTAMP | Reserva para worker |
+| created_at | TIMESTAMP | |
+| updated_at | TIMESTAMP | |
+
+### `sequences`
+
+| Campo | Tipo | Descripción |
+|---|---|---|
+| id | TEXT/UUID | PK |
+| project_id | TEXT | FK |
+| name | TEXT | |
+| format | TEXT | 9:16, 1:1, 16:9 |
+| fps | INTEGER | |
+| duration_sec | REAL | |
+
+### `tracks`
+
+| Campo | Tipo | Descripción |
+|---|---|---|
+| id | TEXT/UUID | PK |
+| sequence_id | TEXT | FK |
+| kind | TEXT | video, audio, captions, overlays |
+| ordinal | INTEGER | |
+
+### `clips`
+
+| Campo | Tipo | Descripción |
+|---|---|---|
+| id | TEXT/UUID | PK |
+| track_id | TEXT | FK |
+| asset_id | TEXT | FK |
+| start_sec | REAL | |
+| end_sec | REAL | |
+| source_in_sec | REAL | |
+| source_out_sec | REAL | |
+| params_json | TEXT | |
+
+### `export_profiles`
+
+| Campo | Tipo | Descripción |
+|---|---|---|
+| id | TEXT | PK |
+| name | TEXT | |
+| width | INTEGER | |
+| height | INTEGER | |
+| fps | INTEGER | |
+| video_codec | TEXT | |
+| audio_codec | TEXT | |
+| loudness_lufs | REAL | |
+| format | TEXT | mp4, hls |
+
+## 11. Portabilidad
 
 - SQLite WAL para desktop y pruebas.
 - PostgreSQL para servidor.

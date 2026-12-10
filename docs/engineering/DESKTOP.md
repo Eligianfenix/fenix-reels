@@ -61,9 +61,31 @@ Ser el centro de control y, opcionalmente, el servidor local. Debe permitir crea
 - Jobs.
 - Vault.
 
-## 7. Pendientes
+## 7. Aportes del informe KMP (2026-12-10)
+
+- Tres procesos:
+  - `desktop:app` UI y visor.
+  - `desktop:server` Ktor + Unix socket.
+  - `desktop:worker` cola y render.
+- `desktop:app` y `desktop:worker` se comunican con `desktop:server` por socket Unix (Ktor CIO), sin abrir TCP en loopback.
+- `desktop:server` expone HTTP/2 y WebSocket a Android.
+- SQLDelight con `foreign_keys=ON`, `journal_mode=WAL`, `busy_timeout=5000`.
+- `render_queue` en la base local.
+- `shared:media`:
+  - Android: Media3.
+  - Linux: libmpv sobre Skia.
+  - Evitar `SwingPanel`.
+- JBR 25+ para Wayland nativo; X11 como respaldo.
+- `build-logic` con plugins de convención.
+- `Navigation 3` + `adaptive-navigation3`.
+- Empaquetado: AppImage/deb con `jpackage`.
+
+## 8. Pendientes
 
 - Definir diseño visual.
 - Definir navegación.
 - Implementar modo headless.
 - Implementar instalador.
+- Probar libmpv/Skia.
+- Probar Wayland.
+- Crear `build-logic`.

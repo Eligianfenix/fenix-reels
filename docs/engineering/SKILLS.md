@@ -84,3 +84,41 @@ MCP es opcional. Se usa si:
 - Se reutiliza el servidor Fénix MCP.
 
 No es la base de la app. Las skills nativas y los adaptadores CLI son la base.
+
+## 9. Recomendación de los informes (2026-12-10)
+
+El informe `2026-12-10_skills-video.md` concluye que **ningún pack cubre toda la cadena**. La combinación recomendada es:
+
+| Etapa | Primera opción | Alternativa |
+|---|---|---|
+| Cortes, 9:16, loudness, QA | `ffmpeg-skill` | FFmpeg propio |
+| Edición de footage, silencios, subtítulos | `video-use` | Edición propia |
+| Motion graphics | `HyperFrames + herk-edit-kit` | `Remotion + video-shotcraft` |
+| Explicadores | `vox-director` | Plantillas propias |
+| Avatar/talking head | `digital-human-koubo` | MuseTalk/LatentSync |
+| Animación 2D/3D | `claude-animated-shorts` | three.js + Remotion |
+| Imagen/video local | `ComfyUI MCP` | Stock |
+
+### Reglas
+
+- `ffmpeg-skill` es la base determinista.
+- `video-use` aporta edición y subtítulos.
+- `HyperFrames + herk-edit-kit` es la primera opción para evitar la licencia comercial de Remotion.
+- `Remotion + video-shotcraft` queda como alternativa si se asume su licencia.
+- `OpenMontage` no se copia por AGPL-3.0; se usan ideas y se reimplementa.
+- Los packs se envuelven con el contrato común.
+- Si un pack no sirve, se reimplementa la funcionalidad.
+
+### Stack
+
+- Servidor Linux: FFmpeg, FFprobe, Python 3.10+, Node 22, Chrome headless, WhisperX.
+- Android: captura, aprobación, reproducción y distribución.
+- El render pesado no corre en Android.
+
+### Producto vendible
+
+- Máquina de estados tipada, no `SKILL.md` libres.
+- ASR local (faster-whisper/WhisperX).
+- Adaptadores de modelos intercambiables.
+- EDL JSON validado por esquema.
+- Workers deterministas sin shell.
