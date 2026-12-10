@@ -1,0 +1,31 @@
+CREATE TABLE category (
+    id TEXT NOT NULL PRIMARY KEY,
+    slug TEXT NOT NULL UNIQUE,
+    name TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    parent_id TEXT,
+    channel_id TEXT,
+    color TEXT NOT NULL DEFAULT '#FFB300',
+    icon TEXT NOT NULL DEFAULT 'folder',
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    profile_json TEXT NOT NULL DEFAULT '{}',
+    active INTEGER NOT NULL DEFAULT 1,
+    version INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+
+selectAll:
+SELECT * FROM category ORDER BY sort_order, name;
+
+selectById:
+SELECT * FROM category WHERE id = ?;
+
+insert:
+INSERT OR REPLACE INTO category(
+    id, slug, name, kind, parent_id, channel_id, color, icon, sort_order,
+    profile_json, active, version, created_at, updated_at
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+deleteById:
+DELETE FROM category WHERE id = ?;

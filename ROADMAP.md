@@ -8,7 +8,7 @@ Fundaciones documentales. Sin código de producción todavía.
 
 | Hito | Nombre | Estado |
 |---|---|---|
-| 0 | Fundaciones | Pendiente |
+| 0 | Fundaciones | En progreso |
 | 1 | Router y orquestador | Pendiente |
 | 2 | Investigación | Pendiente |
 | 3 | Noticias y humor | Pendiente |

@@ -6,6 +6,20 @@ y el versionado sigue [SemVer](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-10
+
+### Added
+- Fundación Gradle/KMP con wrapper 9.7.1.
+- `shared:core`, `shared:security`, `shared:network`, `shared:media`, `shared:skills`, `shared:router`.
+- `shared:database` con SQLDelight: categorías, cola de render y enlaces.
+- `desktop:app` con pantalla de categorías y envío de enlaces.
+- `desktop:server` con `/health` y `/categories`.
+- `desktop:worker` con loop de cola.
+- `docs/engineering/BUILD.md`.
+
+### Verified
+- Compilan `shared:core`, `security`, `network`, `media`, `skills`, `router`, `database`, `desktop:app`, `desktop:server` y `desktop:worker`.
+
 ## [0.1.3] - 2026-12-10
 
 ### Added

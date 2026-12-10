@@ -1,0 +1,25 @@
+CREATE TABLE render_queue (
+    id TEXT NOT NULL PRIMARY KEY,
+    project_id TEXT NOT NULL,
+    job_id TEXT NOT NULL,
+    skill_id TEXT NOT NULL,
+    payload_json TEXT NOT NULL DEFAULT '{}',
+    status TEXT NOT NULL DEFAULT 'queued',
+    priority INTEGER NOT NULL DEFAULT 0,
+    attempts INTEGER NOT NULL DEFAULT 0,
+    lease_until TEXT,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+
+selectQueued:
+SELECT * FROM render_queue WHERE status = 'queued' ORDER BY priority DESC, created_at ASC;
+
+insert:
+INSERT OR REPLACE INTO render_queue(
+    id, project_id, job_id, skill_id, payload_json, status, priority, attempts,
+    lease_until, created_at, updated_at
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+updateStatus:
+UPDATE render_queue SET status = ?, attempts = ?, lease_until = ?, updated_at = ? WHERE id = ?;

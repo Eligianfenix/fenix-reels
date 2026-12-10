@@ -1,0 +1,17 @@
+CREATE TABLE link_intake (
+    id TEXT NOT NULL PRIMARY KEY,
+    url TEXT NOT NULL,
+    kind TEXT NOT NULL DEFAULT 'auto',
+    mode TEXT NOT NULL DEFAULT 'analizar',
+    category_id TEXT,
+    user_id TEXT NOT NULL DEFAULT '',
+    status TEXT NOT NULL DEFAULT 'received',
+    created_at TEXT NOT NULL
+);
+
+selectAll:
+SELECT * FROM link_intake ORDER BY created_at DESC;
+
+insert:
+INSERT OR REPLACE INTO link_intake(id, url, kind, mode, category_id, user_id, status, created_at)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?);

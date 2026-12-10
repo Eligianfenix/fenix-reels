@@ -21,6 +21,7 @@ Este archivo es el punto de entrada. Si sos un agente o una persona nueva en el 
 
 | Documento | Tema |
 |---|---|
+| [`docs/engineering/BUILD.md`](docs/engineering/BUILD.md) | Build y estado de implementación |
 | [`docs/engineering/ARCHITECTURE.md`](docs/engineering/ARCHITECTURE.md) | Arquitectura general |
 | [`docs/engineering/DATA_MODEL.md`](docs/engineering/DATA_MODEL.md) | Modelo de datos |
 | [`docs/engineering/CHANNELS.md`](docs/engineering/CHANNELS.md) | Cuentas, líneas editoriales y canales |

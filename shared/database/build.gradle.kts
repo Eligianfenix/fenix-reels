@@ -1,0 +1,35 @@
+plugins {
+    alias(libs.plugins.kotlin.multiplatform)
+    alias(libs.plugins.android.kmp.library)
+    alias(libs.plugins.sqldelight)
+}
+
+kotlin {
+    jvmToolchain(21)
+    jvm()
+    android {
+        namespace = "com.fenix.reels.shared.database"
+        compileSdk = 37
+        minSdk = 33
+    }
+
+    sourceSets {
+        commonMain.dependencies {
+            implementation(project(":shared:core"))
+            implementation(libs.sqldelight.runtime)
+            implementation(libs.sqldelight.coroutines)
+            implementation(libs.kotlinx.coroutines.core)
+        }
+        jvmMain.dependencies {
+            implementation(libs.sqldelight.sqlite.driver)
+        }
+    }
+}
+
+sqldelight {
+    databases {
+        create("FenixReelsDatabase") {
+            packageName.set("com.fenix.reels.shared.database")
+        }
+    }
+}
