@@ -24,6 +24,8 @@ out/
 # Datos locales
 data/*
 !data/README.md
+!data/seed/
+!data/seed/categories.json
 research/*
 !research/README.md
 projects/

@@ -31,7 +31,9 @@ import com.fenix.reels.shared.core.Category
 import com.fenix.reels.shared.core.CategoryKind
 import com.fenix.reels.shared.core.CategoryProfile
 import com.fenix.reels.shared.core.LinkIntake
+import com.fenix.reels.shared.core.loadCategoriesSeed
 import com.fenix.reels.shared.core.LinkMode
+import java.nio.file.Path
 import java.time.Instant
 import java.util.UUID
 
@@ -46,36 +48,9 @@ fun main() = application {
 @Composable
 private fun App() {
     val categories = remember {
-        mutableStateListOf(
-            Category(
-                id = "cat-news",
-                slug = "noticias",
-                name = "Noticias",
-                kind = CategoryKind.EDITORIAL,
-                profile = CategoryProfile(defaultDurationSec = 90, templateSet = "news_explainer"),
-            ),
-            Category(
-                id = "cat-politics",
-                slug = "politica",
-                name = "Política",
-                kind = CategoryKind.EDITORIAL,
-                profile = CategoryProfile(defaultDurationSec = 120, templateSet = "politics_comment"),
-            ),
-            Category(
-                id = "cat-humor",
-                slug = "humor",
-                name = "Humor",
-                kind = CategoryKind.EDITORIAL,
-                profile = CategoryProfile(defaultDurationSec = 30, templateSet = "humor_meme"),
-            ),
-            Category(
-                id = "cat-reaction",
-                slug = "reacciones",
-                name = "Reacciones",
-                kind = CategoryKind.EDITORIAL,
-                profile = CategoryProfile(defaultDurationSec = 120, templateSet = "reaction_split"),
-            ),
-        )
+        mutableStateListOf<Category>().apply {
+            addAll(loadCategoriesSeed(Path.of("data/seed/categories.json")))
+        }
     }
     val links = remember { mutableStateListOf<LinkIntake>() }
 

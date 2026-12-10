@@ -18,3 +18,8 @@ dependencies {
 application {
     mainClass.set("com.fenix.reels.desktop.server.ServerMainKt")
 }
+
+
+tasks.withType<JavaExec>().configureEach {
+    workingDir = rootProject.projectDir
+}

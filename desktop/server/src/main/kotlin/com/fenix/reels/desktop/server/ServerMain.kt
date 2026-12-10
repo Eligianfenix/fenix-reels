@@ -1,8 +1,7 @@
 package com.fenix.reels.desktop.server
 
 import com.fenix.reels.shared.core.Category
-import com.fenix.reels.shared.core.CategoryKind
-import com.fenix.reels.shared.core.CategoryProfile
+import com.fenix.reels.shared.core.loadCategoriesSeed
 import io.ktor.http.HttpStatusCode
 import io.ktor.serialization.kotlinx.json.json
 import io.ktor.server.application.Application
@@ -18,39 +17,11 @@ import io.ktor.server.response.respond
 import io.ktor.server.routing.get
 import io.ktor.server.routing.post
 import io.ktor.server.routing.routing
+import java.nio.file.Path
 import java.time.Instant
 import java.util.UUID
 
-private val categories = mutableListOf(
-    Category(
-        id = "cat-news",
-        slug = "noticias",
-        name = "Noticias",
-        kind = CategoryKind.EDITORIAL,
-        profile = CategoryProfile(defaultDurationSec = 90, templateSet = "news_explainer"),
-    ),
-    Category(
-        id = "cat-politics",
-        slug = "politica",
-        name = "Política",
-        kind = CategoryKind.EDITORIAL,
-        profile = CategoryProfile(defaultDurationSec = 120, templateSet = "politics_comment"),
-    ),
-    Category(
-        id = "cat-humor",
-        slug = "humor",
-        name = "Humor",
-        kind = CategoryKind.EDITORIAL,
-        profile = CategoryProfile(defaultDurationSec = 30, templateSet = "humor_meme"),
-    ),
-    Category(
-        id = "cat-reaction",
-        slug = "reacciones",
-        name = "Reacciones",
-        kind = CategoryKind.EDITORIAL,
-        profile = CategoryProfile(defaultDurationSec = 120, templateSet = "reaction_split"),
-    ),
-)
+private val categories = loadCategoriesSeed(Path.of("data/seed/categories.json")).toMutableList()
 
 fun main() {
     embeddedServer(Netty, port = 8080, host = "127.0.0.1") {

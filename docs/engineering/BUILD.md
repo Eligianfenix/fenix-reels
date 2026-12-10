@@ -42,7 +42,7 @@ Ejecutar:
 | `shared:router` | Compila |
 | `shared:database` | Compila con SQLDelight |
 | `desktop:app` | Compila |
-| `desktop:server` | Compila |
+| `desktop:server` | Compila y responde `/health` y `/categories` |
 | `desktop:worker` | Compila |
 | `android:app` | Pendiente (Hito 6) |
 | `build-logic` | Pendiente |
@@ -69,3 +69,17 @@ Ejecutar:
 - Tests.
 - CI `ci-verify.yml`.
 - Empaquetado AppImage/.deb.
+
+## Semilla de categorías
+
+Las categorías iniciales viven en `data/seed/categories.json`. No están hardcodeadas en la UI. La app y el servidor las cargan desde ese archivo; el usuario puede crear nuevas desde la app.
+
+## Verificación del servidor
+
+```bash
+./gradlew :desktop:server:run
+curl http://127.0.0.1:8080/health
+curl http://127.0.0.1:8080/categories
+```
+
+Verificado el 2026-12-10: `/health` devuelve `status=ok` y `/categories` devuelve las categorías de la semilla.

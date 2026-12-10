@@ -16,6 +16,8 @@ y el versionado sigue [SemVer](https://semver.org/lang/es/).
 - `desktop:server` con `/health` y `/categories`.
 - `desktop:worker` con loop de cola.
 - `docs/engineering/BUILD.md`.
+- Semilla de categorías en `data/seed/categories.json` (datos, no código).
+- Servidor verificado con `/health` y `/categories`.
 
 ### Verified
 - Compilan `shared:core`, `security`, `network`, `media`, `skills`, `router`, `database`, `desktop:app`, `desktop:server` y `desktop:worker`.

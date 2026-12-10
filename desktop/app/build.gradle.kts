@@ -16,3 +16,8 @@ compose.desktop {
         mainClass = "com.fenix.reels.desktop.app.MainKt"
     }
 }
+
+
+tasks.withType<JavaExec>().configureEach {
+    workingDir = rootProject.projectDir
+}

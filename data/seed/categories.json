@@ -1,0 +1,30 @@
+[
+  {
+    "id": "cat-news",
+    "slug": "noticias",
+    "name": "Noticias",
+    "kind": "EDITORIAL",
+    "profile": { "defaultDurationSec": 90, "templateSet": "news_explainer" }
+  },
+  {
+    "id": "cat-politics",
+    "slug": "politica",
+    "name": "Política",
+    "kind": "EDITORIAL",
+    "profile": { "defaultDurationSec": 120, "templateSet": "politics_comment" }
+  },
+  {
+    "id": "cat-humor",
+    "slug": "humor",
+    "name": "Humor",
+    "kind": "EDITORIAL",
+    "profile": { "defaultDurationSec": 30, "templateSet": "humor_meme" }
+  },
+  {
+    "id": "cat-reaction",
+    "slug": "reacciones",
+    "name": "Reacciones",
+    "kind": "EDITORIAL",
+    "profile": { "defaultDurationSec": 120, "templateSet": "reaction_split" }
+  }
+]
