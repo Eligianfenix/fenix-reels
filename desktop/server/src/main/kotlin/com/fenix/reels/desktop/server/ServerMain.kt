@@ -5,8 +5,17 @@ import com.fenix.reels.shared.core.CategoryKind
 import com.fenix.reels.shared.core.CategoryProfile
 import com.fenix.reels.shared.core.loadCategoriesSeed
 import com.fenix.reels.shared.core.normalizeSlug
+import com.fenix.reels.shared.database.ArtifactRepository
 import com.fenix.reels.shared.database.CategoryRepository
 import com.fenix.reels.shared.database.JvmDatabaseFactory
+import com.fenix.reels.shared.database.LinkSnapshotRepository
+import com.fenix.reels.shared.database.StoredArtifact
+import com.fenix.reels.shared.database.StoredSnapshot
+import com.fenix.reels.shared.network.LinkFetcher
+import com.fenix.reels.shared.network.SnapshotStore
+import io.ktor.http.ContentDisposition
+import io.ktor.http.ContentType
+import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.serialization.kotlinx.json.json
 import io.ktor.server.application.Application
@@ -21,6 +30,8 @@ import io.ktor.server.plugins.statuspages.StatusPages
 import io.ktor.server.request.path
 import io.ktor.server.request.receive
 import io.ktor.server.response.respond
+import io.ktor.server.response.header
+import io.ktor.server.response.respondFile
 import io.ktor.server.routing.delete
 import io.ktor.server.routing.get
 import io.ktor.server.routing.patch
@@ -35,6 +46,10 @@ import java.util.UUID
 
 private val database = JvmDatabaseFactory(File("data/fenix-reels.db")).create()
 private val categoryRepository = CategoryRepository(database)
+private val snapshotRepository = LinkSnapshotRepository(database)
+private val artifactRepository = ArtifactRepository(database)
+private val linkFetcher = LinkFetcher()
+private val snapshotStore = SnapshotStore(File("data/snapshots"))
 
 private fun seedIfEmpty() {
     if (categoryRepository.list(includeInactive = true).isEmpty()) {
@@ -42,6 +57,19 @@ private fun seedIfEmpty() {
             .forEach { categoryRepository.upsert(it) }
     }
 }
+
+@Serializable
+private data class LinkIngestRequest(val url: String = "")
+
+@Serializable
+private data class ArtifactCreate(
+    val kind: String = "DOCUMENT",
+    val name: String = "",
+    val path: String = "",
+    val mime: String = "application/octet-stream",
+    val sessionId: String? = null,
+    val taskId: String? = null,
+)
 
 @Serializable
 private data class CategoryPatch(
@@ -228,6 +256,108 @@ fun Application.module() {
                 )
                 call.respond(HttpStatusCode.NoContent)
             }
+        }
+
+        get("/snapshots") {
+            call.respond(snapshotRepository.list())
+        }
+
+        post("/links/ingest") {
+            val input = call.receive<LinkIngestRequest>()
+            val url = input.url.trim()
+            if (!url.startsWith("http://") && !url.startsWith("https://")) {
+                call.respond(HttpStatusCode.BadRequest, mapOf("error" to "URL inválida"))
+                return@post
+            }
+            try {
+                val extracted = linkFetcher.fetch(url)
+                val intakeId = UUID.randomUUID().toString()
+                val files = snapshotStore.save(intakeId, extracted)
+                val snapshot = StoredSnapshot(
+                    id = UUID.randomUUID().toString(),
+                    intakeId = intakeId,
+                    url = extracted.url,
+                    finalUrl = extracted.finalUrl,
+                    title = extracted.title,
+                    author = extracted.author,
+                    publishedAt = extracted.publishedAt,
+                    siteName = extracted.siteName,
+                    hash = extracted.hash,
+                    htmlPath = files.htmlPath,
+                    textPath = files.textPath,
+                    videoPath = extracted.videoUrl,
+                    audioPath = "",
+                    createdAt = Instant.now().toString(),
+                )
+                snapshotRepository.create(snapshot)
+                call.respond(HttpStatusCode.Created, snapshot)
+            } catch (error: Throwable) {
+                call.respond(
+                    HttpStatusCode.BadGateway,
+                    mapOf("error" to (error.message ?: "no se pudo leer el enlace")),
+                )
+            }
+        }
+
+        get("/artifacts") {
+            call.respond(artifactRepository.list())
+        }
+
+        post("/artifacts") {
+            val input = call.receive<ArtifactCreate>()
+            val file = File(input.path)
+            val dataRoot = File("data").canonicalFile
+            val canonical = runCatching { file.canonicalFile }.getOrNull()
+            when {
+                input.name.isBlank() || input.path.isBlank() -> call.respond(
+                    HttpStatusCode.BadRequest,
+                    mapOf("error" to "nombre y ruta son obligatorios"),
+                )
+                canonical == null || !canonical.exists() -> call.respond(
+                    HttpStatusCode.BadRequest,
+                    mapOf("error" to "el archivo no existe"),
+                )
+                !canonical.path.startsWith(dataRoot.path) -> call.respond(
+                    HttpStatusCode.BadRequest,
+                    mapOf("error" to "la ruta debe estar dentro de data/"),
+                )
+                else -> {
+                    val artifact = StoredArtifact(
+                        id = UUID.randomUUID().toString(),
+                        taskId = input.taskId,
+                        sessionId = input.sessionId,
+                        kind = input.kind,
+                        name = input.name,
+                        path = canonical.path,
+                        mime = input.mime,
+                        createdAt = Instant.now().toString(),
+                    )
+                    artifactRepository.create(artifact)
+                    call.respond(HttpStatusCode.Created, artifact)
+                }
+            }
+        }
+
+        get("/artifacts/{id}/download") {
+            val id = call.parameters["id"].orEmpty()
+            val artifact = artifactRepository.get(id)
+            if (artifact == null) {
+                call.respond(HttpStatusCode.NotFound, mapOf("error" to "artefacto no encontrado"))
+                return@get
+            }
+            val file = File(artifact.path)
+            if (!file.exists()) {
+                call.respond(HttpStatusCode.Gone, mapOf("error" to "el archivo ya no existe"))
+                return@get
+            }
+            call.response.header(
+                HttpHeaders.ContentDisposition,
+                ContentDisposition.Attachment.withParameter(
+                    ContentDisposition.Parameters.FileName,
+                    artifact.name,
+                ).toString(),
+            )
+            call.respondFile(file)
         }
     }
 }

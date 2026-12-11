@@ -1,5 +1,8 @@
 package com.fenix.reels.shared.database
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class StoredSnapshot(
     val id: String,
     val intakeId: String?,

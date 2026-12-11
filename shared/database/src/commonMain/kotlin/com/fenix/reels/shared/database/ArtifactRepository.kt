@@ -1,5 +1,8 @@
 package com.fenix.reels.shared.database
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class StoredArtifact(
     val id: String,
     val taskId: String?,
@@ -14,6 +17,9 @@ data class StoredArtifact(
 class ArtifactRepository(private val database: FenixReelsDatabase) {
     fun list(): List<StoredArtifact> =
         database.artifactsQueries.selectArtifacts().executeAsList().map { it.toDomain() }
+
+    fun get(id: String): StoredArtifact? =
+        database.artifactsQueries.selectArtifact(id).executeAsOneOrNull()?.toDomain()
 
     fun bySession(sessionId: String): List<StoredArtifact> =
         database.artifactsQueries.selectBySession(sessionId).executeAsList().map { it.toDomain() }

@@ -6,6 +6,20 @@ y el versionado sigue [SemVer](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-11
+
+### Added
+- `POST /links/ingest`: descarga, extrae, guarda snapshot y registra el enlace.
+- `GET /snapshots`.
+- `GET /artifacts` y `POST /artifacts` con validación de rutas dentro de `data/`.
+- `GET /artifacts/{id}/download` con `Content-Disposition`.
+- `StoredSnapshot` y `StoredArtifact` serializables para la API.
+
+### Verified
+- Ingesta de example.com (título y hash).
+- Registro y descarga de un `.md` (200).
+- Path traversal rechazado (400).
+
 ## [0.6.0] - 2026-12-11
 
 ### Added

@@ -220,6 +220,21 @@ El modo se elige en el chat, con lenguaje natural o con `@replicar`, `@contradec
 - No hay endpoint HTTP de ingesta; se ejecuta en el cliente.
 - Falta deduplicar por hash antes de volver a descargar.
 
+## 9. Endpoints del servidor (0.7.0)
+
+- `POST /links/ingest` con `{"url":"https://..."}`:
+  descarga, extrae, guarda snapshot y devuelve el registro (201). Error 400 si la URL no es http(s); 502 si falla la descarga.
+- `GET /snapshots`: lista los snapshots registrados.
+- `GET /artifacts`: lista artefactos.
+- `POST /artifacts`: registra un artefacto existente. La ruta debe estar dentro de `data/` (rechaza path traversal con 400).
+- `GET /artifacts/{id}/download`: descarga el archivo con `Content-Disposition: attachment`.
+
+Verificado con `curl`:
+
+- Ingesta de `https://example.com` → título “Example Domain” y hash.
+- Registro y descarga de un `.md` → 200 y contenido correcto.
+- `/etc/passwd` → 400.
+
 ### Próximo
 
 - Deduplicación por hash.

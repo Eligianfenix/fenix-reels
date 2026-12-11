@@ -161,3 +161,19 @@ curl -H "Authorization: Bearer $FENIX_SERVER_TOKEN" http://127.0.0.1:8080/catego
 - Tests offline: parser (metadatos, entidades, texto), hash y snapshot.
 - Smoke test manual con `https://example.com` verificado.
 - Snapshots en `data/snapshots/<hash>/`.
+
+## Endpoints de ingesta y artefactos
+
+- `POST /links/ingest`
+- `GET /snapshots`
+- `GET /artifacts`
+- `POST /artifacts`
+- `GET /artifacts/{id}/download`
+
+Ejemplo:
+
+```bash
+curl -X POST http://127.0.0.1:8080/links/ingest \
+  -H 'Content-Type: application/json' \
+  -d '{"url":"https://example.com/"}'
+```
