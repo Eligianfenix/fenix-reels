@@ -1,124 +1,57 @@
 # Skills
 
-## 1. Objetivo
+## 1. Definición
 
-Encapsular capacidades en módulos con un contrato común, para poder usar, cambiar o reimplementar packs externos sin tocar el resto del sistema.
+Una skill es una capacidad ejecutable que el plan puede usar. No es solo un comando `@`: el modelo puede detectar intención y proponerla.
 
-## 2. Contrato
+Tipos:
 
-Cada skill declara:
+- **Lectura:** `doc_read`, `web_extract`, `link_intake`.
+- **Análisis:** `research`, `response_brief`, `analyze_claims`.
+- **Creación:** `doc_create`, `script`, `image_generate`, `tts`, `audio_generate`, `video_render`, `deck_render`, `plan_create`, `build_plan`, `build_apply`.
+- **Gestión:** `category_create`, `schedule_task`.
 
-```json
-{
-  "id": "video.render.remotion",
-  "name": "Remotion render",
-  "version": "0.1.0",
-  "capabilities": ["video"],
-  "inputs": ["timeline", "assets", "voice", "subtitles"],
-  "outputs": ["mp4", "hls"],
-  "requirements": ["node", "chromium", "ffmpeg"],
-  "cost": "free",
-  "quota": "local",
-  "sandbox": "subprocess",
-  "enabled": true
-}
-```
+## 2. Invocación
 
-## 3. Tipos
+1. **Explícita:** `@investigar`, `@analizar_enlace`, `@crear_categoria`, `@generar_video`.
+2. **Por intención:** el orquestador detecta verbos y contexto (“resumí este PDF”, “programá una tarea”).
+3. **Por modo autorizado:** el usuario elige un modo en `+`.
 
-- **Native Kotlin:** lógica de dominio, planificación, validación.
-- **HTTP:** servicios Python existentes.
-- **CLI:** FFmpeg, Remotion, video-use.
-- **Local sandbox:** procesos con allowlist.
-- **MCP:** opcional, solo si aporta interoperabilidad.
+## 3. Autorización
 
-## 4. Packs candidatos
+- Lectura y análisis: se ejecutan cuando el usuario lo pide.
+- Creación: requiere modo activo, comando explícito o confirmación en el chat.
+- Nunca se ejecuta una skill de creación “porque al modelo le pareció”.
 
-| Pack | Aporte | Nota |
-|---|---|---|
-| Remotion official skills | Motion graphics, captions, audio | Requiere Node/Chromium |
-| ffmpeg-skill | Cortes, concatenación, transcode | Determinista |
-| video-use | Edición de footage, subtítulos | MIT |
-| video-shotcraft | Shot planning | Cinemático |
-| herk-edit-kit | Reels/Shorts | Redes |
-| OpenMontage | Pipelines completos | Referencia |
-| film-studio-skills | Estructura de producción | Verificar |
-| vox-director | Explicadores | Estilo Vox |
-| digital-human-koubo | Talking heads | Voceros |
-| claude-animated-shorts | Animados | 2D/3D |
-| hyperframes | HTML video | Alternativa |
-| ComfyUI MCP | Imagen/video local | Pesado |
+## 4. Skills que no son categorías
 
-## 5. Reglas
+- Leer y crear documentos.
+- Extraer texto de PDF, DOCX, HTML y Markdown.
+- Investigar con fuentes.
+- Generar y editar imágenes.
+- Generar voz y música.
+- Renderizar video y HLS.
+- Crear diapositivas.
+- Programar tareas.
+- Crear categorías.
 
-- Ningún pack se integra sin auditar dependencias.
-- Si un pack no se puede usar, se reimplementa la funcionalidad.
-- El contrato no cambia al cambiar de pack.
-- Las skills no acceden a secretos.
-- Las skills no tienen shell arbitrario.
-- Los argumentos se validan con esquema.
-- Los outputs se verifican con hash.
+## 5. Contrato
 
-## 6. Registro
+Toda skill declara:
 
-- `skills/registry.json` o tabla.
-- `enabled`, `version`, `requirements`.
-- `last_check`.
-- `health`.
+- `id`
+- `capability` (`text`, `image`, `audio`, `video`, `document`, `deck`, `web_extract`)
+- Entradas y salidas
+- Costo máximo
+- Si acepta relays
+- Si requiere autorización
 
-## 7. Sandbox
+El catálogo vive en datos (`data/seed/skills.json` en el Hito 1), no en el código de la UI.
 
-- Subprocess con allowlist.
-- Directorio de trabajo aislado.
-- Límite de tiempo.
-- Límite de memoria.
-- Sin red salvo que la skill lo requiera.
-- Logs sin secretos.
+## 6. Roadmap
 
-## 8. MCP
-
-MCP es opcional. Se usa si:
-
-- Hay una herramienta externa que solo expone MCP.
-- Se quiere interoperar con otros agentes.
-- Se reutiliza el servidor Fénix MCP.
-
-No es la base de la app. Las skills nativas y los adaptadores CLI son la base.
-
-## 9. Recomendación de los informes (2026-12-10)
-
-El informe `2026-12-10_skills-video.md` concluye que **ningún pack cubre toda la cadena**. La combinación recomendada es:
-
-| Etapa | Primera opción | Alternativa |
-|---|---|---|
-| Cortes, 9:16, loudness, QA | `ffmpeg-skill` | FFmpeg propio |
-| Edición de footage, silencios, subtítulos | `video-use` | Edición propia |
-| Motion graphics | `HyperFrames + herk-edit-kit` | `Remotion + video-shotcraft` |
-| Explicadores | `vox-director` | Plantillas propias |
-| Avatar/talking head | `digital-human-koubo` | MuseTalk/LatentSync |
-| Animación 2D/3D | `claude-animated-shorts` | three.js + Remotion |
-| Imagen/video local | `ComfyUI MCP` | Stock |
-
-### Reglas
-
-- `ffmpeg-skill` es la base determinista.
-- `video-use` aporta edición y subtítulos.
-- `HyperFrames + herk-edit-kit` es la primera opción para evitar la licencia comercial de Remotion.
-- `Remotion + video-shotcraft` queda como alternativa si se asume su licencia.
-- `OpenMontage` no se copia por AGPL-3.0; se usan ideas y se reimplementa.
-- Los packs se envuelven con el contrato común.
-- Si un pack no sirve, se reimplementa la funcionalidad.
-
-### Stack
-
-- Servidor Linux: FFmpeg, FFprobe, Python 3.10+, Node 22, Chrome headless, WhisperX.
-- Android: captura, aprobación, reproducción y distribución.
-- El render pesado no corre en Android.
-
-### Producto vendible
-
-- Máquina de estados tipada, no `SKILL.md` libres.
-- ASR local (faster-whisper/WhisperX).
-- Adaptadores de modelos intercambiables.
-- EDL JSON validado por esquema.
-- Workers deterministas sin shell.
+- Hito 1: catálogo, detección de intención y autorización.
+- Hito 2: `doc_read`, `web_extract`, `research`, `doc_create`.
+- Hito 3: imágenes y voz.
+- Hito 4: video y HLS.
+- Hito 5: publicación.

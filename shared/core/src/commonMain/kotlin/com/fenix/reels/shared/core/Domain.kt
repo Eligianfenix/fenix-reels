@@ -33,6 +33,12 @@ data class CategoryProfile(
     val allowedModes: List<LinkMode> = listOf(LinkMode.REPLICAR, LinkMode.CONTRADECIR, LinkMode.ANALIZAR),
     val tone: String = "informativo",
     val styleNotes: String = "",
+    /** Ficha técnica: cómo debe razonar la IA dentro de esta categoría. */
+    val reasoningGuide: String = "",
+    /** Ficha técnica: controles que el plan debe cumplir antes de publicar. */
+    val checklist: List<String> = emptyList(),
+    /** Ficha técnica: política de fuentes y verificación. */
+    val sourcesPolicy: String = "",
 )
 
 @Serializable

@@ -49,7 +49,16 @@ Que el sistema entienda un pedido en lenguaje natural y elija proveedores, model
 - Perfil de categoría: formato, duración por defecto, voz, plantilla, prompt, CTA y hashtags.
 - Chat-first UX: `@` no modal, comandos `@`, menú `+`.
 - Adjuntos de imágenes, videos, audios, `.md`, `.docx`, `.pdf` y `.html`.
-- Barra lateral: Historial, Tareas, Ajustes y Panel de uso (esqueleto).
+- Barra lateral: Historial, Cola de tareas y Ajustes.
+- Panel de uso como acceso rápido arriba a la derecha.
+- Menú `+` con Fotos, Cámara, Archivos, Audio y modos de creación.
+- Modos: crear guión, plan, build, imágenes, video, música, canvas, deep research y tarea.
+- Autorización explícita para crear; chat normal sin envío al servidor.
+- Selector de modelo con prioridad en el router.
+- Skills por intención, no solo por `@`.
+- Fichas técnicas de categoría y selección múltiple.
+- Artefactos visibles, descargables y compartibles desde el chat.
+- Panel de uso: servidores con interruptor, APIs con alta de proveedor, cambio de clave y prueba de conexión.
 - Duración configurable en el pedido.
 - Alias de categoría sin exponer “slug”.
 
@@ -57,7 +66,9 @@ Que el sistema entienda un pedido en lenguaje natural y elija proveedores, model
 
 - “@economia usá el enlace X y generá un video de 45 s para Instagram con intención de contradecir” produce un plan con duración, plataforma, enlace, modo y pasos.
 - Escribir `@` no bloquea el campo de texto.
-- “Hacé un video de noticias sobre X” produce un plan y elige proveedores.
+- “Hacé un video de noticias sobre X” sin modo pide autorización; con modo elegido produce un plan y elige proveedores.
+- El menú `+` muestra medios y modos como en la referencia.
+- Elegir un modelo lo pone primero en el router.
 - Si una clave falla, rota a otra.
 - Si un proveedor falla, cambia de proveedor.
 - Si todo falla, pausa y notifica.
@@ -196,6 +207,8 @@ Operar con mínima intervención.
 - Runbook.
 - Colectores de uso: Oracle, Modal, Kaggle, APIs y workers.
 - Alertas de cuota y riesgo de reclamo.
+- Prueba real de claves y persistencia segura de secretos.
+- Encendido y apagado real de servidores desde el panel.
 
 ### Criterio de aceptación
 

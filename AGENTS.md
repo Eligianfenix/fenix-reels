@@ -34,6 +34,14 @@ Este archivo es obligatorio para cualquier agente, colaborador o automatización
 20. **Adjuntos:** el chat acepta imágenes, videos, audios, `.md`, `.docx`, `.pdf` y `.html`.
 21. **Panel de uso:** Oracle, Modal, Kaggle, APIs y workers deben poder monitorearse desde la app, con alertas y acciones sugeridas.
 22. **Alias, no slug:** el usuario ve `@noticias`; el slug/alias se genera solo. La duración es opcional y se puede fijar en el chat.
+23. **Menú `+`:** arriba Fotos, Cámara, Archivos y Audio; debajo los modos de creación. No incluye “guardar”, “reproducir”, “aprendizaje guiado” ni “inteligencia personalizada”.
+24. **Creación con autorización:** ninguna skill de creación se ejecuta sin modo activo, comando explícito o confirmación del usuario. Sin modo, la app es un chat normal y no envía trabajo al servidor.
+25. **Selector de modelo:** el modelo elegido arriba de la caja de chat tiene prioridad en el router. Solo modelos de chat con skills.
+26. **Skills por intención:** el modelo puede detectar y proponer skills sin `@`; las de creación siguen el punto 24.
+27. **Fichas de categoría:** cada categoría incluye guía de razonamiento, checklist y política de fuentes. Se pueden seleccionar varias.
+28. **Artefactos:** todo resultado se ve en el chat con Ver, Descargar y Compartir.
+29. **Panel de uso arriba a la derecha:** servidores con interruptor arriba; APIs debajo con agregar proveedor, cambiar clave y probar conexión.
+30. **Barra lateral:** Historial, Cola de tareas y Ajustes. No duplicar el Panel de uso allí.
 
 ## 3. Arquitectura que se debe respetar
 

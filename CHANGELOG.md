@@ -6,6 +6,25 @@ y el versionado sigue [SemVer](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-10
+
+### Added
+- Menú `+` con Fotos, Cámara, Archivos y Audio.
+- Modos de creación: guión, plan, build, imágenes, video, música, canvas, deep research y tarea.
+- Autorización explícita antes de crear; el chat normal no envía trabajo al servidor.
+- Selector de modelo sobre la caja de chat con prioridad en el router.
+- Skills por intención detectada, además de `@`.
+- Fichas técnicas de categoría (guía de razonamiento, checklist, fuentes) y selección múltiple.
+- Artefactos de documento reales en `data/artifacts/` con Ver, Descargar y Compartir.
+- Panel de uso arriba a la derecha: servidores con interruptor y APIs con agregar proveedor, cambiar clave y probar conexión.
+- Seeds `models.json` e `infra.json`.
+- Documentos `SKILLS.md`, `MODELS.md` y `ARTIFACTS.md`.
+
+### Changed
+- La barra lateral ya no incluye el Panel de uso; quedan Historial, Cola de tareas y Ajustes.
+- El menú `+` ya no mezcla categorías: las categorías se eligen con `@`.
+- El selector de modelo reemplaza al comportamiento implícito del router.
+
 ## [0.3.0] - 2026-12-10
 
 ### Added

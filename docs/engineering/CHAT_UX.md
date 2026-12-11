@@ -2,99 +2,113 @@
 
 ## 1. Principio
 
-La app se usa desde un chat. El usuario escribe lenguaje natural y puede convocar funciones con `@`. No hay botones separados arriba para crear categorías o cargar enlaces: todo vive en el chat y en el menú `+`.
+La app se usa desde un chat. El usuario escribe en lenguaje natural y puede:
 
-## 2. `@` no bloquea la escritura
+- Elegir una o más **fichas de categoría** con `@`.
+- Invocar una **skill** con `@`.
+- Adjuntar archivos con el menú `+`.
+- Autorizar un **modo de creación**.
 
-Al escribir `@`:
+Sin un modo activo, la app es un **chat de IA normal**: no encola trabajo ni envía pedidos al servidor hasta que el usuario envía el mensaje. El mensaje es la autorización del chat.
 
-- Se abre una lista de sugerencias **no modal** encima del campo.
-- El foco sigue en el campo de texto.
-- El usuario puede seguir escribiendo para filtrar.
-- Al hacer clic o Enter sobre una sugerencia, se inserta.
-- Escape o clic fuera cierra la lista.
+## 2. `@` no bloquea
 
-Nunca se abre un `DropdownMenu` que capture el foco y bloquee el teclado.
+- La lista de sugerencias es **inline**, encima del campo, no modal.
+- El foco queda en el texto: se puede seguir escribiendo para filtrar.
+- Al elegir una sugerencia se inserta y el foco vuelve al campo.
+- `@` lista categorías (fichas) y skills.
+- Se pueden elegir **varias** categorías; quedan como chips activos y se pueden quitar con `×`.
 
-## 3. Comandos `@`
+## 3. Menú `+`
 
-| Comando | Uso |
+Arriba, cuatro accesos de medios:
+
+| Botón | Qué hace |
 |---|---|
-| `@noticias`, `@politica`, `@humor`, `@reacciones` | Fija la categoría/contexto |
-| `@crear_categoria` | Crea una categoría; la IA puede preguntar y investigar |
-| `@investigar` | Investiga el tema o el enlace |
-| `@analizar_enlace` | Analiza una URL compartida |
-| `@generar_video` | Genera un video |
-| `@replicar` | Replica/difunde un contenido |
-| `@contradecir` | Contradice con evidencia |
-| `@analizar` | Analiza contexto |
-| `@reaccionar` | Prepara una reacción split-screen |
+| **Fotos** | Adjunta imágenes (jpg, png, webp, gif). |
+| **Cámara** | Abre la cámara o adjunta video. En Linux abre el selector de video; la cámara en vivo llega con Android. |
+| **Archivos** | Adjunta `.md`, `.txt`, `.docx`, `.pdf`, `.html`. |
+| **Audio** | Adjunta un audio o permite crear uno para adjuntar. |
 
-## 4. Ejemplo de pedido
+Debajo, la lista de modos de creación:
 
-```text
-@economia usá el enlace https://ejemplo.com/nota y generá un video de 45 segundos
-para Instagram con la intención de contradecir lo que dice la noticia.
-Usá @investigar para obtener información suficiente para contradecirla.
-```
+| Modo | Uso | Artefacto |
+|---|---|---|
+| Crear guión | Guión, documento o informe | Documento |
+| Modo plan | Plan y especificación antes de ejecutar | Documento |
+| Modo build | Construcción y código | Documento |
+| Crear imágenes | Genera o edita imágenes | Imagen |
+| Video | Genera videos y reels | Video |
+| Crear música | Pistas de audio y voz | Audio |
+| Canvas | Diapositivas y documentos visuales | Deck |
+| Deep Research | Informes detallados con fuentes | Documento |
+| Tarea | Programa o encola una tarea | Tarea |
 
-El orquestador extrae:
+Al final, acciones rápidas: `@investigar`, `@analizar_enlace`, `@crear_categoria`.
 
-- categoría: `economia`
-- URL: `https://ejemplo.com/nota`
-- duración: 45 s
-- plataforma: Instagram
-- intención: contradecir
-- comandos: `investigar`, `generar_video`
-- formato: 9:16
+No hay opciones de “guardar” ni “reproducir” en este menú. No hay “aprendizaje guiado” ni “inteligencia personalizada”.
 
-## 5. Menú `+`
+## 4. Autorización de creación
 
-En el pie del chat hay un botón `+` que abre un menú con:
+Una creación no se ejecuta sola:
 
-- Categorías (elegir).
-- Crear categoría (inserta `@crear_categoria`).
-- Adjuntar archivo.
-- Analizar enlace (inserta `@analizar_enlace`).
-- Investigar (inserta `@investigar`).
-- Generar video (inserta `@generar_video`).
-- Ajustes.
-- Panel de uso.
+1. Si el usuario eligió un modo, hay autorización.
+2. Si usó un comando explícito (`@generar_video`, `@investigar`), hay autorización.
+3. Si la IA detecta intención de crear sin modo ni comando, responde con una tarjeta de confirmación y **no envía nada**.
+4. El usuario confirma con **Autorizar** o cancela con **No**.
 
-## 6. Adjuntos
+Que un modo no esté activo no impide que el modelo proponga usarlo: solo impide ejecutarlo sin autorización.
 
-Se pueden adjuntar:
+## 5. Modelo
 
-- Imágenes.
-- Videos.
-- Audios.
-- `.md`
-- `.docx`
-- `.pdf`
-- `.html`
+Arriba de la caja de chat hay un selector de modelos:
 
-El chat muestra los adjuntos como chips. Al enviar, se registran en el mensaje y quedan disponibles para que la IA los analice. La ingesta real se implementa en el Hito 2.
+- **Automático (router)** por defecto.
+- Al elegir un modelo, ese modelo **tiene prioridad** y los demás no responden, salvo fallo o falta de cuota.
+- Solo se listan modelos de chat con uso de skills.
+- El router sigue decidiendo clave, relay y fallback.
 
-## 7. Sidebar
+## 6. Skills
 
-El botón hamburguesa abre una barra lateral con:
+Las skills no dependen solo del `@`:
 
-- **Historial:** sesiones anteriores; se puede entrar a cada una.
-- **Tareas:** terminadas, en proceso y fallidas; se puede abrir el chat/resultado de cada una.
-- **Ajustes:** APIs, servicios, servidores, preferencias.
-- **Panel de uso:** cuotas y consumo de Oracle, Modal, Kaggle y APIs de IA.
+- El modelo puede detectar intención (“leé este PDF”) y proponer la skill.
+- Las skills de lectura/análisis pueden ejecutarse cuando el usuario lo pide.
+- Las skills de creación requieren la autorización del punto 4.
 
-## 8. Categorías
+Ver [`SKILLS.md`](SKILLS.md).
 
-- El usuario no ve “slug”; ve el alias `@noticias`.
-- El alias se genera solo desde el nombre.
-- La duración de una categoría es una **duración por defecto opcional**.
-- La duración real se puede cambiar en el pedido: “45 segundos”, “2 minutos”.
-- `@crear_categoria` permite crearla desde el chat; la IA puede preguntar tipo, tono, duración y plantilla.
+## 7. Categorías como fichas técnicas
 
-## 9. Lo que no se hace
+Cada categoría es una ficha que explica a la IA **qué y cómo razonar**:
+
+- Guía de razonamiento.
+- Checklist de control.
+- Política de fuentes.
+- Formato, duración por defecto, tono y plantilla.
+
+El usuario ve el alias `@noticias`, nunca el “slug”. Puede elegir una o varias fichas.
+
+## 8. Artefactos
+
+Todo lo que produce la IA se ve en el chat y se puede **ver, descargar y compartir**:
+
+- Documentos: `.md` real en `data/artifacts/`.
+- Imágenes, videos y audios: tarjeta con reproductor/visor cuando exista el generador.
+- Deks y tareas: tarjeta con sus acciones.
+
+Ver [`ARTIFACTS.md`](ARTIFACTS.md).
+
+## 9. Navegación
+
+- **Hamburguesa:** Historial, Cola de tareas, Ajustes.
+- **Arriba a la derecha:** acceso rápido al Panel de uso.
+- **Panel de uso:** servidores con interruptor arriba; APIs debajo con alta de proveedor, cambio de clave y prueba de conexión.
+
+## 10. Lo que no se hace
 
 - No hay botones separados de “Nueva categoría” o “Enlace” arriba.
 - No se bloquea el teclado con menús modales.
+- No se ejecuta una creación sin autorización.
 - No se obliga a completar slug ni duración.
-- No se hardcodean categorías ni comandos.
+- No se hardcodean categorías, modos, modelos ni comandos.

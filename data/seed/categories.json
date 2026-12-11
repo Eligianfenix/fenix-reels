@@ -4,27 +4,94 @@
     "slug": "noticias",
     "name": "Noticias",
     "kind": "EDITORIAL",
-    "profile": { "defaultDurationSec": 90, "templateSet": "news_explainer" }
+    "description": "Actualidad general con enfoque explicativo.",
+    "profile": {
+      "defaultDurationSec": 90,
+      "templateSet": "news_explainer",
+      "tone": "informativo y directo",
+      "reasoningGuide": "Explicá el hecho primero, después el contexto y por último el impacto. No opines sin dato. Si falta una fuente, decilo.",
+      "checklist": [
+        "¿Está el hecho en las primeras dos oraciones?",
+        "¿Cada afirmación tiene fuente o se marca como opinión?",
+        "¿Se explica por qué importa?"
+      ],
+      "sourcesPolicy": "Mínimo dos fuentes independientes. Priorizar fuentes primarias y documentos oficiales."
+    }
   },
   {
     "id": "cat-politics",
     "slug": "politica",
     "name": "Política",
     "kind": "EDITORIAL",
-    "profile": { "defaultDurationSec": 120, "templateSet": "politics_comment" }
+    "description": "Poder, instituciones y decisiones públicas.",
+    "profile": {
+      "defaultDurationSec": 120,
+      "templateSet": "politics_comment",
+      "tone": "analítico y sobrio",
+      "reasoningGuide": "Separar hecho, interpretación y opinión. Identificar actores, incentivos y consecuencias institucionales. Evitar especulación presentada como dato.",
+      "checklist": [
+        "¿Quién decide y quién pierde?",
+        "¿La interpretación está separada del hecho?",
+        "¿Hay contraparte consultada?"
+      ],
+      "sourcesPolicy": "Fuentes oficiales, boletines y al menos una cobertura crítica independiente."
+    }
   },
   {
     "id": "cat-humor",
     "slug": "humor",
     "name": "Humor",
     "kind": "EDITORIAL",
-    "profile": { "defaultDurationSec": 30, "templateSet": "humor_meme" }
+    "description": "Sátira y memes sobre actualidad.",
+    "profile": {
+      "defaultDurationSec": 30,
+      "templateSet": "humor_meme",
+      "tone": "irónico y breve",
+      "reasoningGuide": "Partir de un hecho reconocible, exagerar un solo rasgo y cerrar con remate. No usar como blanco a personas vulnerables.",
+      "checklist": [
+        "¿El chiste se entiende sin contexto extra?",
+        "¿Hay un solo remate?",
+        "¿El hecho base es verificable?"
+      ],
+      "sourcesPolicy": "El hecho que sostiene la sátira debe ser real y verificable."
+    }
   },
   {
     "id": "cat-reaction",
     "slug": "reacciones",
     "name": "Reacciones",
     "kind": "EDITORIAL",
-    "profile": { "defaultDurationSec": 120, "templateSet": "reaction_split" }
+    "description": "Respuesta a un contenido de terceros.",
+    "profile": {
+      "defaultDurationSec": 120,
+      "templateSet": "reaction_split",
+      "tone": "directo y confrontativo",
+      "reasoningGuide": "Resumir primero la afirmación ajena sin distorsionarla. Después responder punto por punto con evidencia. Cerrar con la conclusión propia.",
+      "checklist": [
+        "¿La postura ajena está representada con justicia?",
+        "¿Cada objeción tiene evidencia?",
+        "¿Queda claro qué se afirma al final?"
+      ],
+      "sourcesPolicy": "Citar el contenido original y las fuentes que se usan para contradecirlo."
+    }
+  },
+  {
+    "id": "cat-economia",
+    "slug": "economia",
+    "name": "Economía",
+    "kind": "TOPIC",
+    "description": "Inflación, empleo, moneda y cuentas públicas.",
+    "profile": {
+      "defaultDurationSec": 90,
+      "templateSet": "news_explainer",
+      "tone": "explicativo con datos",
+      "reasoningGuide": "Distinguir nivel, variación y tendencia. Aclarar si el dato es nominal o real. Comparar con la serie histórica antes de concluir.",
+      "checklist": [
+        "¿El dato está fechado y con unidad?",
+        "¿Se distingue nominal de real?",
+        "¿Se compara contra una serie?"
+      ],
+      "sourcesPolicy": "INDEC, bancos centrales, FMI y documentos oficiales; evitar replicar titulares sin el dato base."
+    }
   }
 ]

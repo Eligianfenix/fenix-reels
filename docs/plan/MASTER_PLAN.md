@@ -192,6 +192,26 @@ El panel muestra estado, alertas y acciones sugeridas. Si una API falla o se ago
 
 Ver [`../engineering/USAGE_MONITOR.md`](../engineering/USAGE_MONITOR.md).
 
+### 4.9 Skills
+
+Las skills se invocan con `@`, por intención detectada o por modo autorizado. Incluyen lectura de documentos, investigación, creación de documentos, imágenes, audio, video, decks, tareas y categorías.
+
+Las skills de creación requieren autorización explícita del usuario. Si la IA detecta intención de crear sin autorización, pide confirmación y no envía trabajo al servidor.
+
+Ver [`../engineering/SKILLS.md`](../engineering/SKILLS.md).
+
+### 4.10 Modelos y prioridad
+
+Arriba de la caja de chat hay un selector de modelos de chat con skills. El modelo elegido tiene prioridad en el router; los demás no responden salvo fallo o falta de cuota. El router sigue administrando claves, relays y fallback.
+
+Ver [`../engineering/MODELS.md`](../engineering/MODELS.md).
+
+### 4.11 Artefactos
+
+Todo resultado (documento, imagen, audio, video, deck, tarea) se muestra en el chat y se puede ver, descargar y compartir. Los documentos reales se guardan en `data/artifacts/`; los demás se habilitan con sus generadores.
+
+Ver [`../engineering/ARTIFACTS.md`](../engineering/ARTIFACTS.md).
+
 ## 5. Arquitectura
 
 ### 5.1 Vista general

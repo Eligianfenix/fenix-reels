@@ -1,0 +1,62 @@
+[
+  {
+    "id": "automatic",
+    "label": "Automático (router)",
+    "provider": "router",
+    "kind": "chat",
+    "capabilities": ["chat", "skills", "research", "render"],
+    "priority": 0,
+    "free": true,
+    "notes": "El router elige proveedor, modelo y clave según cuota, salud y costo."
+  },
+  {
+    "id": "deepseek-v4-flash",
+    "label": "DeepSeek V4.1 Flash",
+    "provider": "opencode-go",
+    "kind": "chat",
+    "capabilities": ["chat", "skills", "research"],
+    "priority": 1,
+    "free": false,
+    "notes": "Modelo de trabajo principal."
+  },
+  {
+    "id": "qwen3-6-35b-uncensored",
+    "label": "Qwen3.6 35B (uncensored · Modal)",
+    "provider": "modal",
+    "kind": "chat",
+    "capabilities": ["chat", "skills"],
+    "priority": 2,
+    "free": false,
+    "notes": "Modelo uncensored alojado en Modal. No apagar desde la app."
+  },
+  {
+    "id": "gpt-oss-120b",
+    "label": "GPT-OSS 120B (Cerebras)",
+    "provider": "cerebras",
+    "kind": "chat",
+    "capabilities": ["chat", "skills"],
+    "priority": 3,
+    "free": true,
+    "notes": "Free tier diario."
+  },
+  {
+    "id": "llama-3-3-70b",
+    "label": "Llama 3.3 70B (Groq)",
+    "provider": "groq",
+    "kind": "chat",
+    "capabilities": ["chat", "research"],
+    "priority": 4,
+    "free": true,
+    "notes": "Fallback rápido para texto."
+  },
+  {
+    "id": "gemini-flash",
+    "label": "Gemini Flash (Google)",
+    "provider": "google",
+    "kind": "chat",
+    "capabilities": ["chat", "skills", "research"],
+    "priority": 5,
+    "free": true,
+    "notes": "Cuota gratuita por minuto y por día."
+  }
+]

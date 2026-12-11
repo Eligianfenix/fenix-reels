@@ -10,3 +10,9 @@ private val seedJson = Json {
 
 fun parseCategoriesSeed(json: String): List<Category> =
     seedJson.decodeFromString<List<Category>>(json)
+
+fun parseModelsSeed(json: String): List<ChatModel> =
+    seedJson.decodeFromString<List<ChatModel>>(json)
+
+fun parseInfraSeed(json: String): InfraSeed =
+    seedJson.decodeFromString<InfraSeed>(json)

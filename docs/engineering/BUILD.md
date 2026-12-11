@@ -98,10 +98,14 @@ La app se usa desde el chat:
 
 - `@` abre sugerencias **inline** encima del campo; no captura el foco y se puede seguir escribiendo.
 - Los comandos `@crear_categoria`, `@investigar`, `@analizar_enlace`, `@generar_video`, `@replicar`, `@contradecir`, `@analizar` y `@reaccionar` se resuelven en el orquestador.
-- El menú `+` concentra categorías, crear categoría, adjuntos, enlace, investigación, video, ajustes y panel de uso.
+- El menú `+` tiene medios (Fotos, Cámara, Archivos, Audio) y modos de creación (guión, plan, build, imágenes, video, música, canvas, deep research, tarea).
 - Los enlaces se pegan directo en el chat; se detecta la URL y se crea el `LinkIntake`.
 - Adjuntos admitidos: imágenes, videos, audios, `.md`, `.txt`, `.docx`, `.pdf`, `.html`.
-- La barra hamburguesa abre Historial, Tareas, Ajustes y Panel de uso.
+- Selector de modelo arriba de la caja de chat; el elegido tiene prioridad en el router.
+- Crear requiere autorización: sin modo, la app es chat normal.
+- Los artefactos de documento se guardan en `data/artifacts/` y se pueden ver, descargar y compartir.
+- La barra hamburguesa abre Historial, Cola de tareas y Ajustes.
+- El Panel de uso está arriba a la derecha: servidores con interruptor y APIs con claves.
 
 No hay botones separados de “Nueva categoría” ni “Enlace” arriba de la pantalla.
 
@@ -117,3 +121,9 @@ Verificado el 2026-12-10:
 - `DELETE` archiva (`active=false`).
 - Al reiniciar el servidor, la categoría creada sigue existiendo.
 - La app lee las categorías persistidas.
+
+## Seeds
+
+- `data/seed/categories.json` — fichas de categoría.
+- `data/seed/models.json` — modelos de chat y prioridad.
+- `data/seed/infra.json` — servidores y APIs del panel.

@@ -30,6 +30,9 @@ Este archivo es el punto de entrada. Si sos un agente o una persona nueva en el 
 | [`docs/engineering/LINK_INGESTION.md`](docs/engineering/LINK_INGESTION.md) | Ingesta de enlaces y contenido de terceros |
 | [`docs/engineering/CHAT_UX.md`](docs/engineering/CHAT_UX.md) | Chat-first, `@`, menú `+`, adjuntos y sidebar |
 | [`docs/engineering/USAGE_MONITOR.md`](docs/engineering/USAGE_MONITOR.md) | Panel de uso e infraestructura |
+| [`docs/engineering/SKILLS.md`](docs/engineering/SKILLS.md) | Skills, invocación y autorización |
+| [`docs/engineering/MODELS.md`](docs/engineering/MODELS.md) | Modelos de chat y prioridad |
+| [`docs/engineering/ARTIFACTS.md`](docs/engineering/ARTIFACTS.md) | Artefactos y acciones en el chat |
 | [`docs/engineering/PROVIDER_ROUTER.md`](docs/engineering/PROVIDER_ROUTER.md) | Router, cuotas, claves y orquestación |
 | [`docs/engineering/RESEARCH_ENGINE.md`](docs/engineering/RESEARCH_ENGINE.md) | Motor de investigación y ledger |
 | [`docs/engineering/VIDEO_PIPELINE.md`](docs/engineering/VIDEO_PIPELINE.md) | Pipeline de video |

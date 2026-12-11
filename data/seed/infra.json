@@ -1,0 +1,59 @@
+{
+  "servers": [
+    {
+      "id": "oracle",
+      "name": "Oracle Always Free",
+      "detail": "4 OCPU · 24 GB RAM · 10 TB/mes · producción",
+      "enabled": true,
+      "cost": "USD 0 (Always Free)"
+    },
+    {
+      "id": "kaggle",
+      "name": "Kaggle",
+      "detail": "30 h/semana · GPU T4/P100 · sesiones de hasta 12 h",
+      "enabled": false,
+      "cost": "USD 0 (cuota semanal)"
+    },
+    {
+      "id": "modal",
+      "name": "Modal",
+      "detail": "GPU L4 · escala a cero · modelo uncensored",
+      "enabled": true,
+      "cost": "crédito mensual"
+    }
+  ],
+  "apis": [
+    {
+      "id": "opencode-go",
+      "name": "OpenCode Go",
+      "detail": "DeepSeek V4.1 Flash",
+      "enabled": true,
+      "quota": "plan actual",
+      "keyLabel": "OPENCODE_API_KEY"
+    },
+    {
+      "id": "groq",
+      "name": "Groq",
+      "detail": "Llama 3.3 70B · free tier",
+      "enabled": true,
+      "quota": "RPM/RPD gratuitos",
+      "keyLabel": "GROQ_API_KEY"
+    },
+    {
+      "id": "cerebras",
+      "name": "Cerebras",
+      "detail": "GPT-OSS 120B · free tier",
+      "enabled": true,
+      "quota": "1M tokens/día",
+      "keyLabel": "CEREBRAS_API_KEY"
+    },
+    {
+      "id": "google",
+      "name": "Google AI Studio",
+      "detail": "Gemini Flash · free tier",
+      "enabled": false,
+      "quota": "RPD gratuitos",
+      "keyLabel": "GEMINI_API_KEY"
+    }
+  ]
+}

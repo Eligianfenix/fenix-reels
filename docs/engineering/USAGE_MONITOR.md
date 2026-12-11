@@ -108,15 +108,30 @@ El panel debe mostrar el estado, alertar y sugerir acciones.
 
 ## 5. Panel
 
-La pantalla **Panel de uso** muestra:
+Acceso: **arriba a la derecha** del chat (no vive en la barra lateral).
 
-- Tarjetas por proveedor.
-- Barras de uso.
+### 5.1 Servidores (arriba)
+
+- Oracle, Kaggle, Modal y los que se integren después.
+- Interruptor para **prender o apagar** cada servidor a mano.
+- Detalle de CPU/GPU/RAM, costo y estado.
+- Si se apaga, el router no le asigna trabajo.
+
+### 5.2 APIs (debajo)
+
+- Tarjeta por proveedor con estado, cuota y clave.
+- Interruptor por API.
+- **Agregar proveedor**.
+- **Cambiar clave** (se guarda en memoria hasta el Hito 7).
+- **Probar conexión** (sin colector real todavía).
 - Semáforo: verde, ámbar, rojo.
-- Historial de consumo.
-- Alertas.
-- Acciones sugeridas.
-- Botón “Actualizar ahora”.
+- Historial de consumo y alertas.
+
+### 5.3 Lo que todavía no hace
+
+- No consulta cuotas reales (Hito 7).
+- No prueba red (Hito 7).
+- No persiste claves (Hito 7, con Keystore/secretos).
 
 ## 6. Automatización
 
