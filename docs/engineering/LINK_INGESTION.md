@@ -197,3 +197,32 @@ El modo se elige en el chat, con lenguaje natural o con `@replicar`, `@contradec
 - Moderación de URLs.
 - Sandbox de descarga.
 - Registro de fuentes.
+
+## 8. Implementado (0.6.0)
+
+- `LinkFetcher` descarga HTML con Ktor CIO, timeouts y User-Agent propio.
+- `LinkParser` extrae título, descripción, medio, autor, fecha, canonical, imagen,
+  video y texto; decodifica entidades.
+- `Sha256` calcula el hash del HTML para deduplicar y auditar.
+- `SnapshotStore` guarda en `data/snapshots/<hash>/`:
+  - `page.html`
+  - `content.md`
+  - `meta.json`
+- La tabla `link_snapshot` registra URL, URL final, metadatos, hash y rutas.
+- La app ejecuta la ingesta en segundo plano al detectar un enlace en el chat y
+  agrega un mensaje con el resumen, el hash y accesos para ver el HTML y el texto.
+
+### Límites actuales
+
+- No ejecuta JavaScript.
+- No descarga video ni audio todavía.
+- No transcribe.
+- No hay endpoint HTTP de ingesta; se ejecuta en el cliente.
+- Falta deduplicar por hash antes de volver a descargar.
+
+### Próximo
+
+- Deduplicación por hash.
+- Extracción de video/audio y transcripción (Hito 2/3).
+- Endpoint `POST /links/ingest` para workers remotos.
+- Detección de muro de pago y contenido dinámico.

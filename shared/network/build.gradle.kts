@@ -14,6 +14,9 @@ kotlin {
     }
 
     sourceSets {
+        commonTest.dependencies {
+            implementation(kotlin("test"))
+        }
         commonMain.dependencies {
             implementation(project(":shared:core"))
             implementation(libs.ktor.client.core)

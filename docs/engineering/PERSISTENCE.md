@@ -48,6 +48,12 @@ Estados usados por la app:
 
 El archivo vive en disco (`data/artifacts/`); la base guarda la ruta.
 
+### Snapshots de enlaces
+
+`link_snapshot(id, intake_id, url, final_url, title, author, published_at, site_name, hash, html_path, text_path, video_path, audio_path, created_at)`
+
+El HTML, el texto y los metadatos viven en `data/snapshots/<hash>/`.
+
 ### Ajustes
 
 `setting(setting_key, setting_value, updated_at)`
@@ -62,6 +68,7 @@ Ejemplo: `chat.model = deepseek-v4-flash`.
 - `SessionRepository`
 - `TaskRepository`
 - `ArtifactRepository`
+- `LinkSnapshotRepository`
 - `SettingsRepository`
 
 ## 4. Flujo

@@ -1,0 +1,34 @@
+CREATE TABLE link_snapshot (
+    id TEXT NOT NULL PRIMARY KEY,
+    intake_id TEXT,
+    url TEXT NOT NULL,
+    final_url TEXT NOT NULL,
+    title TEXT NOT NULL DEFAULT '',
+    author TEXT NOT NULL DEFAULT '',
+    published_at TEXT NOT NULL DEFAULT '',
+    site_name TEXT NOT NULL DEFAULT '',
+    hash TEXT NOT NULL,
+    html_path TEXT NOT NULL DEFAULT '',
+    text_path TEXT NOT NULL DEFAULT '',
+    video_path TEXT NOT NULL DEFAULT '',
+    audio_path TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL
+);
+
+selectSnapshots:
+SELECT * FROM link_snapshot ORDER BY created_at DESC;
+
+selectByIntake:
+SELECT * FROM link_snapshot WHERE intake_id = ? ORDER BY created_at DESC;
+
+selectByHash:
+SELECT * FROM link_snapshot WHERE hash = ?;
+
+insertSnapshot:
+INSERT OR REPLACE INTO link_snapshot(
+    id, intake_id, url, final_url, title, author, published_at, site_name, hash,
+    html_path, text_path, video_path, audio_path, created_at
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+deleteSnapshot:
+DELETE FROM link_snapshot WHERE id = ?;

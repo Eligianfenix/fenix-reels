@@ -9,6 +9,7 @@ dependencies {
     implementation(project(":shared:core"))
     implementation(project(":shared:database"))
     implementation(project(":shared:router"))
+    implementation(project(":shared:network"))
     implementation(libs.compose.desktop)
     implementation(libs.compose.material3)
     implementation(libs.kotlinx.coroutines.core)

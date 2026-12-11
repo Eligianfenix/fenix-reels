@@ -6,6 +6,20 @@ y el versionado sigue [SemVer](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-11
+
+### Added
+- Ingesta real de enlaces: descarga HTML con Ktor y extracción de título,
+  descripción, medio, autor, fecha, canonical, imagen y video.
+- Snapshot en disco (`data/snapshots/<hash>/`) con `page.html`, `content.md` y `meta.json`.
+- Hash SHA-256 propio, sin dependencias, con vector de prueba.
+- Tabla `link_snapshot` y `LinkSnapshotRepository`.
+- La app procesa el enlace en segundo plano y muestra resumen, hash y accesos a HTML/texto.
+- Tests de parser, entidades, SHA-256 y snapshot.
+
+### Limitations
+- No ejecuta JavaScript ni descarga video/audio todavía.
+
 ## [0.5.0] - 2026-12-11
 
 ### Added

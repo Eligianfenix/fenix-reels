@@ -41,6 +41,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -72,16 +73,23 @@ import com.fenix.reels.shared.database.ArtifactRepository
 import com.fenix.reels.shared.database.CategoryRepository
 import com.fenix.reels.shared.database.JvmDatabaseFactory
 import com.fenix.reels.shared.database.LinkRepository
+import com.fenix.reels.shared.database.LinkSnapshotRepository
 import com.fenix.reels.shared.database.SessionRepository
 import com.fenix.reels.shared.database.SettingsRepository
 import com.fenix.reels.shared.database.StoredArtifact
 import com.fenix.reels.shared.database.StoredMessage
 import com.fenix.reels.shared.database.StoredSession
+import com.fenix.reels.shared.database.StoredSnapshot
 import com.fenix.reels.shared.database.StoredTask
 import com.fenix.reels.shared.database.TaskRepository
 import com.fenix.reels.shared.router.CreationMode
 import com.fenix.reels.shared.router.IntentOrchestrator
 import com.fenix.reels.shared.router.Plan
+import com.fenix.reels.shared.network.LinkFetcher
+import com.fenix.reels.shared.network.SnapshotStore
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.awt.Desktop
 import java.awt.FileDialog
 import java.awt.Frame
@@ -200,6 +208,10 @@ private fun App() {
     val taskRepository = remember { TaskRepository(database) }
     val artifactRepository = remember { ArtifactRepository(database) }
     val settingsRepository = remember { SettingsRepository(database) }
+    val snapshotRepository = remember { LinkSnapshotRepository(database) }
+    val linkFetcher = remember { LinkFetcher() }
+    val snapshotStore = remember { SnapshotStore(File("data/snapshots")) }
+    val scope = rememberCoroutineScope()
     val categories = remember {
         mutableStateListOf<Category>().apply {
             val seed = loadCategoriesSeed(Path.of("data/seed/categories.json"))
@@ -445,9 +457,10 @@ private fun App() {
         )
 
         plan.linkUrl?.let { url ->
+            val intakeId = UUID.randomUUID().toString()
             linkRepository.create(
                 LinkIntake(
-                    id = UUID.randomUUID().toString(),
+                    id = intakeId,
                     url = url,
                     mode = plan.linkMode ?: LinkMode.ANALIZAR,
                     categoryId = categoryIds.firstOrNull(),
@@ -456,6 +469,70 @@ private fun App() {
                     createdAt = Instant.now().toString(),
                 ),
             )
+            scope.launch {
+                val result = withContext(Dispatchers.IO) {
+                    runCatching {
+                        val extracted = linkFetcher.fetch(url)
+                        val files = snapshotStore.save(intakeId, extracted)
+                        snapshotRepository.create(
+                            StoredSnapshot(
+                                id = UUID.randomUUID().toString(),
+                                intakeId = intakeId,
+                                url = extracted.url,
+                                finalUrl = extracted.finalUrl,
+                                title = extracted.title,
+                                author = extracted.author,
+                                publishedAt = extracted.publishedAt,
+                                siteName = extracted.siteName,
+                                hash = extracted.hash,
+                                htmlPath = files.htmlPath,
+                                textPath = files.textPath,
+                                videoPath = extracted.videoUrl,
+                                audioPath = "",
+                                createdAt = Instant.now().toString(),
+                            ),
+                        )
+                        extracted to files
+                    }
+                }
+                result.onSuccess { (extracted, files) ->
+                    val body = buildString {
+                        appendLine("Enlace analizado: ${extracted.title.ifBlank { url }}")
+                        extracted.siteName.takeIf { it.isNotBlank() }?.let { appendLine("Medio: $it") }
+                        extracted.author.takeIf { it.isNotBlank() }?.let { appendLine("Autor: $it") }
+                        extracted.publishedAt.takeIf { it.isNotBlank() }?.let { appendLine("Publicado: $it") }
+                        appendLine("URL final: ${extracted.finalUrl}")
+                        appendLine("Hash: ${extracted.hash.take(16)}…")
+                        appendLine()
+                        appendLine(extracted.text.take(600))
+                    }
+                    val message = ChatMessage(
+                        id = UUID.randomUUID().toString(),
+                        role = ChatRole.SYSTEM,
+                        text = body,
+                        artifacts = listOf(
+                            Artifact(
+                                id = UUID.randomUUID().toString(),
+                                kind = "SNAPSHOT",
+                                name = "page.html",
+                                path = files.htmlPath,
+                                mime = "text/html",
+                            ),
+                            Artifact(
+                                id = UUID.randomUUID().toString(),
+                                kind = "TEXT",
+                                name = "content.md",
+                                path = files.textPath,
+                                mime = "text/markdown",
+                            ),
+                        ),
+                    )
+                    messages += message
+                    saveMessage(message)
+                }.onFailure { error ->
+                    appendSystem("No se pudo leer el enlace: ${error.message ?: "error de red"}")
+                }
+            }
         }
 
         val userMessage = ChatMessage(

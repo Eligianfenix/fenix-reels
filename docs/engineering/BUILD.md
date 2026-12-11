@@ -154,3 +154,10 @@ curl -H "Authorization: Bearer $FENIX_SERVER_TOKEN" http://127.0.0.1:8080/catego
 
 - Tests de `shared:core`, `shared:router` y `shared:database`.
 - Compilación de `desktop:server` y `desktop:app`.
+
+## Ingesta real de enlaces
+
+- `shared:network`: `LinkFetcher`, `LinkParser`, `Sha256`, `SnapshotStore`.
+- Tests offline: parser (metadatos, entidades, texto), hash y snapshot.
+- Smoke test manual con `https://example.com` verificado.
+- Snapshots en `data/snapshots/<hash>/`.
