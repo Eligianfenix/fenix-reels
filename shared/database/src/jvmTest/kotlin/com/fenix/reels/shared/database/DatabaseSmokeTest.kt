@@ -31,5 +31,9 @@ class DatabaseSmokeTest {
         val rows = queries.selectAll().executeAsList()
         assertEquals(1, rows.size)
         assertEquals("noticias", rows.first().slug)
+
+        // Abrir la misma base otra vez no debe recrear ni romper el esquema.
+        val reopened = JvmDatabaseFactory(File(dir, "test.db")).create()
+        assertEquals(1, reopened.categoriesQueries.selectAll().executeAsList().size)
     }
 }

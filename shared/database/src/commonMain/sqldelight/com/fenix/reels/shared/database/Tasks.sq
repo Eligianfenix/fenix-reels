@@ -1,0 +1,32 @@
+CREATE TABLE task (
+    id TEXT NOT NULL PRIMARY KEY,
+    session_id TEXT,
+    request TEXT NOT NULL,
+    intent TEXT NOT NULL,
+    mode TEXT,
+    status TEXT NOT NULL,
+    steps_json TEXT NOT NULL DEFAULT '[]',
+    error TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+
+selectTasks:
+SELECT * FROM task ORDER BY created_at DESC;
+
+selectByStatus:
+SELECT * FROM task WHERE status = ? ORDER BY created_at DESC;
+
+selectTask:
+SELECT * FROM task WHERE id = ?;
+
+insertTask:
+INSERT OR REPLACE INTO task(
+    id, session_id, request, intent, mode, status, steps_json, error, created_at, updated_at
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+updateTaskStatus:
+UPDATE task SET status = ?, error = ?, updated_at = ? WHERE id = ?;
+
+deleteTask:
+DELETE FROM task WHERE id = ?;

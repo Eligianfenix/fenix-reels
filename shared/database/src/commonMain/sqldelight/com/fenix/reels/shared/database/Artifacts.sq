@@ -1,0 +1,26 @@
+CREATE TABLE artifact (
+    id TEXT NOT NULL PRIMARY KEY,
+    task_id TEXT,
+    session_id TEXT,
+    kind TEXT NOT NULL,
+    name TEXT NOT NULL,
+    path TEXT NOT NULL,
+    mime TEXT NOT NULL DEFAULT 'application/octet-stream',
+    created_at TEXT NOT NULL
+);
+
+selectArtifacts:
+SELECT * FROM artifact ORDER BY created_at DESC;
+
+selectArtifact:
+SELECT * FROM artifact WHERE id = ?;
+
+selectBySession:
+SELECT * FROM artifact WHERE session_id = ? ORDER BY created_at DESC;
+
+insertArtifact:
+INSERT OR REPLACE INTO artifact(id, task_id, session_id, kind, name, path, mime, created_at)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+
+deleteArtifact:
+DELETE FROM artifact WHERE id = ?;

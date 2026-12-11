@@ -10,6 +10,7 @@ import com.fenix.reels.shared.database.JvmDatabaseFactory
 import io.ktor.http.HttpStatusCode
 import io.ktor.serialization.kotlinx.json.json
 import io.ktor.server.application.Application
+import io.ktor.server.application.ApplicationCallPipeline
 import io.ktor.server.application.call
 import io.ktor.server.application.install
 import io.ktor.server.engine.embeddedServer
@@ -17,6 +18,7 @@ import io.ktor.server.netty.Netty
 import io.ktor.server.plugins.calllogging.CallLogging
 import io.ktor.server.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.server.plugins.statuspages.StatusPages
+import io.ktor.server.request.path
 import io.ktor.server.request.receive
 import io.ktor.server.response.respond
 import io.ktor.server.routing.delete
@@ -86,6 +88,15 @@ fun Application.module() {
                 explicitNulls = false
             },
         )
+    }
+    intercept(ApplicationCallPipeline.Plugins) {
+        val expected = System.getenv("FENIX_SERVER_TOKEN").orEmpty()
+        if (expected.isNotBlank() && call.request.path() != "/health") {
+            if (call.request.headers["Authorization"] != "Bearer $expected") {
+                call.respond(HttpStatusCode.Unauthorized, mapOf("error" to "no autorizado"))
+                finish()
+            }
+        }
     }
     install(CallLogging)
     install(StatusPages) {

@@ -6,6 +6,21 @@ y el versionado sigue [SemVer](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-11
+
+### Added
+- Persistencia de sesiones y mensajes (`chat_session`, `chat_message`).
+- Persistencia de tareas con estados (`waiting_authorization`, `queued`, `done`, `failed`).
+- Persistencia de artefactos con ruta en disco.
+- Ajustes persistentes; el modelo elegido sobrevive al reinicio.
+- Historial y Cola de tareas leen de SQLite.
+- Token opcional del servidor (`FENIX_SERVER_TOKEN`).
+- CI de GitHub Actions: tests y compilación.
+- Documento `PERSISTENCE.md`.
+
+### Verified
+- Tests de repositorios: sesiones, tareas, artefactos y ajustes.
+
 ## [0.4.0] - 2026-12-10
 
 ### Added

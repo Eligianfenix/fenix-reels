@@ -109,6 +109,16 @@ La app se usa desde el chat:
 
 No hay botones separados de “Nueva categoría” ni “Enlace” arriba de la pantalla.
 
+## Persistencia de chat, tareas y artefactos
+
+- Tablas nuevas: `chat_session`, `chat_message`, `task`, `artifact`, `setting`.
+- Repositorios: `SessionRepository`, `TaskRepository`, `ArtifactRepository`, `SettingsRepository`.
+- El historial y la cola de tareas leen de SQLite.
+- El modelo elegido se guarda en `setting`.
+- Los artefactos se registran con su ruta en disco.
+
+Tests: `./gradlew :shared:database:jvmTest`.
+
 ## Persistencia verificada
 
 La app y el servidor comparten `data/fenix-reels.db`.
@@ -127,3 +137,20 @@ Verificado el 2026-12-10:
 - `data/seed/categories.json` — fichas de categoría.
 - `data/seed/models.json` — modelos de chat y prioridad.
 - `data/seed/infra.json` — servidores y APIs del panel.
+
+## Servidor con token opcional
+
+Si existe la variable `FENIX_SERVER_TOKEN`, el servidor exige:
+
+```bash
+curl -H "Authorization: Bearer $FENIX_SERVER_TOKEN" http://127.0.0.1:8080/categories
+```
+
+`/health` queda público. Sin la variable, el servidor funciona como antes.
+
+## CI
+
+`.github/workflows/ci.yml` corre en cada push y PR:
+
+- Tests de `shared:core`, `shared:router` y `shared:database`.
+- Compilación de `desktop:server` y `desktop:app`.

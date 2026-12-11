@@ -2,26 +2,32 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: ["main"]
   pull_request:
+    branches: ["main"]
 
 jobs:
-  docs:
-    name: Documentación
+  build-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Verificar archivos base
-        run: |
-          test -f README.md
-          test -f INDEX.md
-          test -f AGENTS.md
-          test -f docs/plan/MASTER_PLAN.md
-          test -f VERSION
-          test -f CHANGELOG.md
-      - name: Verificar que no haya secretos obvios
-        run: |
-          ! grep -RInE '(api[_-]?key|token|password)[[:space:]]*=[[:space:]]*[A-Za-z0-9_\-]{12,}' \
-            --exclude-dir=.git --exclude-dir=node_modules --exclude='*.example' . || true
+      - name: Checkout
+        uses: actions/checkout@v4
 
-  # Los jobs de build Kotlin/Android se agregan en el Hito 0.
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Tests y compilación
+        run: |
+          ./gradlew \
+            :shared:core:jvmTest \
+            :shared:router:jvmTest \
+            :shared:database:jvmTest \
+            :desktop:server:compileKotlin \
+            :desktop:app:compileKotlin \
+            --no-daemon --stacktrace

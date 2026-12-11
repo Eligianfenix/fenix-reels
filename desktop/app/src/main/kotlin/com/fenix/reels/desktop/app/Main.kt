@@ -68,9 +68,17 @@ import com.fenix.reels.shared.core.loadCategoriesSeed
 import com.fenix.reels.shared.core.loadInfraSeed
 import com.fenix.reels.shared.core.loadModelsSeed
 import com.fenix.reels.shared.core.normalizeSlug
+import com.fenix.reels.shared.database.ArtifactRepository
 import com.fenix.reels.shared.database.CategoryRepository
 import com.fenix.reels.shared.database.JvmDatabaseFactory
 import com.fenix.reels.shared.database.LinkRepository
+import com.fenix.reels.shared.database.SessionRepository
+import com.fenix.reels.shared.database.SettingsRepository
+import com.fenix.reels.shared.database.StoredArtifact
+import com.fenix.reels.shared.database.StoredMessage
+import com.fenix.reels.shared.database.StoredSession
+import com.fenix.reels.shared.database.StoredTask
+import com.fenix.reels.shared.database.TaskRepository
 import com.fenix.reels.shared.router.CreationMode
 import com.fenix.reels.shared.router.IntentOrchestrator
 import com.fenix.reels.shared.router.Plan
@@ -85,6 +93,9 @@ import java.nio.file.Path
 import java.time.Instant
 import java.time.LocalTime
 import java.util.UUID
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 
 fun main() = application {
     Window(onCloseRequest = ::exitApplication, title = "Fénix Reels") {
@@ -119,13 +130,58 @@ private data class ChatMessage(
     val attachments: List<Attachment> = emptyList(),
     val artifacts: List<Artifact> = emptyList(),
     val pendingRequest: String? = null,
+    val taskId: String? = null,
+    val createdAt: String = Instant.now().toString(),
     val time: String = LocalTime.now().toString().take(5),
 )
 
-private data class ChatSession(
-    val id: String,
-    val title: String,
-    val messages: List<ChatMessage>,
+@Serializable
+private data class AttachmentDto(val name: String, val path: String, val kind: String)
+
+@Serializable
+private data class ArtifactDto(val id: String, val kind: String, val name: String, val path: String, val mime: String)
+
+private val chatJson = Json {
+    ignoreUnknownKeys = true
+    explicitNulls = false
+}
+
+private fun ChatMessage.toStored(sessionId: String): StoredMessage = StoredMessage(
+    id = id,
+    sessionId = sessionId,
+    role = role.name,
+    body = text,
+    categoryName = categoryName,
+    planJson = plan?.let { chatJson.encodeToString(it) },
+    attachmentsJson = chatJson.encodeToString(
+        attachments.map { AttachmentDto(it.name, it.path, it.kind.name) },
+    ),
+    artifactsJson = chatJson.encodeToString(
+        artifacts.map { ArtifactDto(it.id, it.kind, it.name, it.path, it.mime) },
+    ),
+    pendingRequest = pendingRequest,
+    createdAt = createdAt,
+)
+
+private fun StoredMessage.toChat(): ChatMessage = ChatMessage(
+    id = id,
+    role = runCatching { ChatRole.valueOf(role) }.getOrDefault(ChatRole.SYSTEM),
+    text = body,
+    categoryName = categoryName,
+    plan = planJson?.let { runCatching { chatJson.decodeFromString<Plan>(it) }.getOrNull() },
+    attachments = runCatching {
+        chatJson.decodeFromString<List<AttachmentDto>>(attachmentsJson).map {
+            Attachment(it.name, it.path, runCatching { AttachmentKind.valueOf(it.kind) }.getOrDefault(AttachmentKind.FILE))
+        }
+    }.getOrDefault(emptyList()),
+    artifacts = runCatching {
+        chatJson.decodeFromString<List<ArtifactDto>>(artifactsJson).map {
+            Artifact(it.id, it.kind, it.name, it.path, it.mime)
+        }
+    }.getOrDefault(emptyList()),
+    pendingRequest = pendingRequest,
+    createdAt = createdAt,
+    time = createdAt.substringAfter('T', createdAt).take(5),
 )
 
 private val mediaExtensions = mapOf(
@@ -140,6 +196,10 @@ private fun App() {
     val database = remember { JvmDatabaseFactory(File("data/fenix-reels.db")).create() }
     val categoryRepository = remember { CategoryRepository(database) }
     val linkRepository = remember { LinkRepository(database) }
+    val sessionRepository = remember { SessionRepository(database) }
+    val taskRepository = remember { TaskRepository(database) }
+    val artifactRepository = remember { ArtifactRepository(database) }
+    val settingsRepository = remember { SettingsRepository(database) }
     val categories = remember {
         mutableStateListOf<Category>().apply {
             val seed = loadCategoriesSeed(Path.of("data/seed/categories.json"))
@@ -173,14 +233,19 @@ private fun App() {
     }
     val infra = remember { loadInfraSeed(Path.of("data/seed/infra.json")) }
     val messages = remember { mutableStateListOf(welcomeMessage()) }
-    val sessions = remember { mutableStateListOf<ChatSession>() }
+    val dbSessions = remember {
+        mutableStateListOf<StoredSession>().apply { addAll(sessionRepository.list()) }
+    }
     val attachments = remember { mutableStateListOf<Attachment>() }
     val selectedCategoryIds = remember { mutableStateListOf<String>() }
     val listState = rememberLazyListState()
     val orchestrator = remember { IntentOrchestrator() }
 
     var input by remember { mutableStateOf("") }
-    var selectedModelId by remember { mutableStateOf<String?>(null) }
+    var currentSessionId by remember { mutableStateOf<String?>(null) }
+    var selectedModelId by remember {
+        mutableStateOf(settingsRepository.get("chat.model")?.takeIf { it.isNotBlank() })
+    }
     var activeMode by remember { mutableStateOf<CreationMode?>(null) }
     var sidebarOpen by remember { mutableStateOf(false) }
     var view by remember { mutableStateOf(AppView.CHAT) }
@@ -205,22 +270,76 @@ private fun App() {
         }
     }
 
+    fun refreshSessions() {
+        dbSessions.clear()
+        dbSessions.addAll(sessionRepository.list())
+    }
+
+    fun sessionFor(text: String): String {
+        currentSessionId?.let { return it }
+        val id = UUID.randomUUID().toString()
+        currentSessionId = id
+        sessionRepository.ensureSession(
+            id = id,
+            title = text.take(56).ifBlank { "Sesión" },
+            now = Instant.now().toString(),
+        )
+        refreshSessions()
+        return id
+    }
+
+    fun saveMessage(message: ChatMessage) {
+        val sessionId = sessionFor(message.text)
+        sessionRepository.append(message.toStored(sessionId), touchAt = Instant.now().toString())
+        refreshSessions()
+    }
+
+    fun recordArtifact(artifact: Artifact) {
+        artifactRepository.create(
+            StoredArtifact(
+                id = artifact.id,
+                taskId = null,
+                sessionId = currentSessionId,
+                kind = artifact.kind,
+                name = artifact.name,
+                path = artifact.path,
+                mime = artifact.mime,
+                createdAt = Instant.now().toString(),
+            ),
+        )
+    }
+
+    fun saveTask(plan: Plan, request: String, status: String): String {
+        val id = UUID.randomUUID().toString()
+        val now = Instant.now().toString()
+        taskRepository.create(
+            StoredTask(
+                id = id,
+                sessionId = currentSessionId,
+                request = request,
+                intent = plan.intent,
+                mode = plan.mode,
+                status = status,
+                stepsJson = plan.steps.joinToString(",") { it.skill },
+                error = "",
+                createdAt = now,
+                updatedAt = now,
+            ),
+        )
+        return id
+    }
+
     fun appendSystem(text: String) {
-        messages += ChatMessage(
+        val message = ChatMessage(
             id = UUID.randomUUID().toString(),
             role = ChatRole.SYSTEM,
             text = text,
         )
+        messages += message
+        saveMessage(message)
     }
 
     fun newSession() {
-        if (messages.size > 1) {
-            sessions += ChatSession(
-                id = UUID.randomUUID().toString(),
-                title = messages.lastOrNull { it.role == ChatRole.USER }?.text?.take(48) ?: "Sesión",
-                messages = messages.toList(),
-            )
-        }
         messages.clear()
         messages += welcomeMessage()
         attachments.clear()
@@ -228,6 +347,7 @@ private fun App() {
         activeMode = null
         input = ""
         mentionVisible = false
+        currentSessionId = null
         view = AppView.CHAT
     }
 
@@ -338,17 +458,20 @@ private fun App() {
             )
         }
 
-        messages += ChatMessage(
+        val userMessage = ChatMessage(
             id = UUID.randomUUID().toString(),
             role = ChatRole.USER,
             text = clean.ifBlank { "(adjuntos)" },
             categoryName = category?.name,
             attachments = attachments.toList(),
         )
+        messages += userMessage
+        saveMessage(userMessage)
 
         if (plan.requiresAuthorization) {
             val proposed = CreationMode.fromId(plan.proposedMode)
-            messages += ChatMessage(
+            val taskId = saveTask(plan, clean, "waiting_authorization")
+            val systemMessage = ChatMessage(
                 id = UUID.randomUUID().toString(),
                 role = ChatRole.SYSTEM,
                 text = "Para crear ${proposed?.label?.lowercase() ?: "contenido"} necesito tu autorización. " +
@@ -356,10 +479,19 @@ private fun App() {
                 categoryName = category?.name,
                 plan = plan,
                 pendingRequest = clean,
+                taskId = taskId,
             )
+            messages += systemMessage
+            saveMessage(systemMessage)
         } else {
             val artifact = artifactFor(plan, clean, category?.name)
-            messages += ChatMessage(
+            artifact?.let { recordArtifact(it) }
+            val taskId = when {
+                plan.intent == "chat" -> null
+                plan.steps.isEmpty() -> saveTask(plan, clean, "done")
+                else -> saveTask(plan, clean, "queued")
+            }
+            val systemMessage = ChatMessage(
                 id = UUID.randomUUID().toString(),
                 role = ChatRole.SYSTEM,
                 text = when {
@@ -370,7 +502,10 @@ private fun App() {
                 categoryName = category?.name,
                 plan = plan,
                 artifacts = listOfNotNull(artifact),
+                taskId = taskId,
             )
+            messages += systemMessage
+            saveMessage(systemMessage)
         }
         input = ""
         attachments.clear()
@@ -390,14 +525,27 @@ private fun App() {
             modelId = plan.modelId,
         )
         val artifact = artifactFor(confirmed, request, message.categoryName)
-        messages += ChatMessage(
+        artifact?.let { recordArtifact(it) }
+        val taskId = message.taskId ?: saveTask(confirmed, request, "queued")
+        if (message.taskId != null) {
+            taskRepository.updateStatus(
+                id = message.taskId,
+                status = if (confirmed.steps.isEmpty()) "done" else "queued",
+                error = "",
+                now = Instant.now().toString(),
+            )
+        }
+        val systemMessage = ChatMessage(
             id = UUID.randomUUID().toString(),
             role = ChatRole.SYSTEM,
             text = "Autorizado. Plan generado:",
             categoryName = message.categoryName,
             plan = confirmed,
             artifacts = listOfNotNull(artifact),
+            taskId = taskId,
         )
+        messages += systemMessage
+        saveMessage(systemMessage)
     }
 
     fun download(artifact: Artifact) {
@@ -515,7 +663,14 @@ private fun App() {
                     onClearMode = { activeMode = null },
                     models = models,
                     activeModel = activeModel,
-                    onSelectModel = { model -> selectedModelId = model?.id },
+                    onSelectModel = { model ->
+                        selectedModelId = model?.id
+                        settingsRepository.set(
+                            "chat.model",
+                            model?.id ?: "",
+                            Instant.now().toString(),
+                        )
+                    },
                     selectedCategories = selectedCategories,
                     onRemoveCategory = { selectedCategoryIds.remove(it.id) },
                     attachments = attachments,
@@ -539,17 +694,19 @@ private fun App() {
                 )
 
                 AppView.HISTORY -> HistoryScreen(
-                    sessions = sessions,
-                    currentMessages = messages,
-                    onOpen = { session ->
+                    sessions = dbSessions.toList(),
+                    messageCount = { id -> sessionRepository.messages(id).size },
+                    onOpen = { id ->
                         messages.clear()
-                        messages.addAll(session.messages)
+                        messages.addAll(sessionRepository.messages(id).map { it.toChat() })
+                        currentSessionId = id
                         view = AppView.CHAT
                     },
                 )
 
                 AppView.TASKS -> TasksScreen(
-                    messages = messages,
+                    tasks = remember(view) { taskRepository.list() },
+                    artifacts = remember(view) { artifactRepository.list() },
                     onOpen = { view = AppView.CHAT },
                 )
 
@@ -1097,89 +1254,127 @@ private fun ArtifactCard(
 
 @Composable
 private fun HistoryScreen(
-    sessions: List<ChatSession>,
-    currentMessages: List<ChatMessage>,
-    onOpen: (ChatSession) -> Unit,
+    sessions: List<StoredSession>,
+    messageCount: (String) -> Int,
+    onOpen: (String) -> Unit,
 ) {
-    Screen("Historial", "Sesiones anteriores y sesión actual.") {
-        Card(modifier = Modifier.fillMaxWidth()) {
-            Column(modifier = Modifier.padding(12.dp)) {
-                Text("Sesión actual", style = MaterialTheme.typography.titleMedium)
-                Text(
-                    "${currentMessages.count { it.role == ChatRole.USER }} mensajes",
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
+    Screen("Historial", "Sesiones guardadas en SQLite.") {
+        if (sessions.isEmpty()) {
+            Text(
+                "Todavía no hay sesiones guardadas. Enviá un mensaje y quedará acá.",
+                style = MaterialTheme.typography.bodySmall,
+            )
         }
-        sessions.reversed().forEach { session ->
+        sessions.forEach { session ->
             Card(modifier = Modifier.fillMaxWidth()) {
                 Row(
                     modifier = Modifier.padding(12.dp).fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Column {
+                    Column(modifier = Modifier.weight(1f)) {
                         Text(session.title, style = MaterialTheme.typography.titleMedium)
                         Text(
-                            "${session.messages.count { it.role == ChatRole.USER }} mensajes",
+                            "${messageCount(session.id)} mensajes · ${session.updatedAt.take(16).replace('T', ' ')}",
                             style = MaterialTheme.typography.bodySmall,
                         )
                     }
-                    TextButton(onClick = { onOpen(session) }) { Text("Abrir") }
+                    TextButton(onClick = { onOpen(session.id) }) { Text("Abrir") }
                 }
             }
         }
         Text(
-            "La persistencia de sesiones se implementa en el Hito 2.",
+            "Las sesiones se guardan en `data/fenix-reels.db` y sobreviven al reinicio.",
             style = MaterialTheme.typography.labelSmall,
         )
     }
 }
 
 @Composable
-private fun TasksScreen(messages: List<ChatMessage>, onOpen: () -> Unit) {
-    val tasks = messages.filter { it.plan != null }
-    val finished = messages.flatMap { it.artifacts }
-    Screen("Cola de tareas", "En proceso, terminadas y fallidas.") {
-        Text("En proceso (${tasks.size})", style = MaterialTheme.typography.titleMedium)
-        tasks.forEach { message ->
-            val plan = message.plan ?: return@forEach
+private fun TasksScreen(
+    tasks: List<StoredTask>,
+    artifacts: List<StoredArtifact>,
+    onOpen: () -> Unit,
+) {
+    val pending = tasks.filter { it.status == "queued" || it.status == "waiting_authorization" }
+    val done = tasks.filter { it.status == "done" }
+    val failed = tasks.filter { it.status == "failed" }
+
+    fun statusLabel(status: String): String = when (status) {
+        "waiting_authorization" -> "Esperando autorización"
+        "queued" -> "En proceso"
+        "done" -> "Terminada"
+        "failed" -> "Fallida"
+        else -> status
+    }
+
+    Screen("Cola de tareas", "Tareas guardadas en SQLite, con sus resultados.") {
+        Text("En proceso (${pending.size})", style = MaterialTheme.typography.titleMedium)
+        pending.forEach { task ->
             Card(modifier = Modifier.fillMaxWidth()) {
                 Row(
                     modifier = Modifier.padding(12.dp).fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Column {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(task.request.take(70), style = MaterialTheme.typography.titleSmall)
                         Text(
-                            "${plan.intent}${plan.mode?.let { " · $it" } ?: ""}",
-                            style = MaterialTheme.typography.titleMedium,
-                        )
-                        Text(
-                            "Pasos: " + plan.steps.joinToString { it.skill },
+                            "${task.intent}${task.mode?.let { " · $it" } ?: ""} · ${statusLabel(task.status)}",
                             style = MaterialTheme.typography.bodySmall,
                         )
+                        Text("Pasos: ${task.stepsJson}", style = MaterialTheme.typography.labelSmall)
                     }
                     TextButton(onClick = onOpen) { Text("Abrir chat") }
                 }
             }
         }
-        Text("Terminadas (${finished.size})", style = MaterialTheme.typography.titleMedium)
-        finished.forEach { artifact ->
+
+        Text("Terminadas (${done.size})", style = MaterialTheme.typography.titleMedium)
+        done.forEach { task ->
             Card(modifier = Modifier.fillMaxWidth()) {
                 Row(
                     modifier = Modifier.padding(12.dp).fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("${artifactIcon(artifact.kind)} ${artifact.name}", style = MaterialTheme.typography.bodySmall)
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(task.request.take(70), style = MaterialTheme.typography.titleSmall)
+                        Text("${task.intent} · ${statusLabel(task.status)}", style = MaterialTheme.typography.bodySmall)
+                    }
                     TextButton(onClick = onOpen) { Text("Abrir chat") }
                 }
             }
         }
-        Text("Fallidas (0)", style = MaterialTheme.typography.titleMedium)
+
+        Text("Resultados (${artifacts.size})", style = MaterialTheme.typography.titleMedium)
+        artifacts.forEach { artifact ->
+            Card(modifier = Modifier.fillMaxWidth()) {
+                Row(
+                    modifier = Modifier.padding(12.dp).fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        "${artifactIcon(artifact.kind)} ${artifact.name}",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                    TextButton(onClick = onOpen) { Text("Abrir chat") }
+                }
+            }
+        }
+
+        Text("Fallidas (${failed.size})", style = MaterialTheme.typography.titleMedium)
+        failed.forEach { task ->
+            Card(modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.padding(12.dp)) {
+                    Text(task.request.take(70), style = MaterialTheme.typography.titleSmall)
+                    Text(task.error, style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        }
         Text(
-            "Los estados reales de jobs se conectan en el Hito 1.",
+            "Los estados se actualizan al enviar y al autorizar. La ejecución real llega en el Hito 1.",
             style = MaterialTheme.typography.labelSmall,
         )
     }

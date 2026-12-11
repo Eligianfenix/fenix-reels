@@ -1,0 +1,51 @@
+CREATE TABLE chat_session (
+    id TEXT NOT NULL PRIMARY KEY,
+    title TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+
+CREATE TABLE chat_message (
+    id TEXT NOT NULL PRIMARY KEY,
+    session_id TEXT NOT NULL REFERENCES chat_session(id) ON DELETE CASCADE,
+    role TEXT NOT NULL,
+    body TEXT NOT NULL,
+    category_name TEXT,
+    plan_json TEXT,
+    attachments_json TEXT NOT NULL DEFAULT '[]',
+    artifacts_json TEXT NOT NULL DEFAULT '[]',
+    pending_request TEXT,
+    created_at TEXT NOT NULL
+);
+
+CREATE INDEX chat_message_session_idx ON chat_message(session_id, created_at);
+
+CREATE TABLE task (
+    id TEXT NOT NULL PRIMARY KEY,
+    session_id TEXT,
+    request TEXT NOT NULL,
+    intent TEXT NOT NULL,
+    mode TEXT,
+    status TEXT NOT NULL,
+    steps_json TEXT NOT NULL DEFAULT '[]',
+    error TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+
+CREATE TABLE artifact (
+    id TEXT NOT NULL PRIMARY KEY,
+    task_id TEXT,
+    session_id TEXT,
+    kind TEXT NOT NULL,
+    name TEXT NOT NULL,
+    path TEXT NOT NULL,
+    mime TEXT NOT NULL DEFAULT 'application/octet-stream',
+    created_at TEXT NOT NULL
+);
+
+CREATE TABLE setting (
+    setting_key TEXT NOT NULL PRIMARY KEY,
+    setting_value TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);

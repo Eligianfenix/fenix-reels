@@ -1,0 +1,52 @@
+CREATE TABLE chat_session (
+    id TEXT NOT NULL PRIMARY KEY,
+    title TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+
+CREATE TABLE chat_message (
+    id TEXT NOT NULL PRIMARY KEY,
+    session_id TEXT NOT NULL REFERENCES chat_session(id) ON DELETE CASCADE,
+    role TEXT NOT NULL,
+    body TEXT NOT NULL,
+    category_name TEXT,
+    plan_json TEXT,
+    attachments_json TEXT NOT NULL DEFAULT '[]',
+    artifacts_json TEXT NOT NULL DEFAULT '[]',
+    pending_request TEXT,
+    created_at TEXT NOT NULL
+);
+
+CREATE INDEX chat_message_session_idx ON chat_message(session_id, created_at);
+
+selectSessions:
+SELECT * FROM chat_session ORDER BY updated_at DESC;
+
+selectSession:
+SELECT * FROM chat_session WHERE id = ?;
+
+insertSession:
+INSERT OR REPLACE INTO chat_session(id, title, created_at, updated_at)
+VALUES (?, ?, ?, ?);
+
+touchSession:
+UPDATE chat_session SET updated_at = ? WHERE id = ?;
+
+renameSession:
+UPDATE chat_session SET title = ?, updated_at = ? WHERE id = ?;
+
+deleteSession:
+DELETE FROM chat_session WHERE id = ?;
+
+selectMessages:
+SELECT * FROM chat_message WHERE session_id = ? ORDER BY created_at;
+
+insertMessage:
+INSERT OR REPLACE INTO chat_message(
+    id, session_id, role, body, category_name, plan_json,
+    attachments_json, artifacts_json, pending_request, created_at
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+deleteMessages:
+DELETE FROM chat_message WHERE session_id = ?;
